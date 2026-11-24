@@ -1,4 +1,4 @@
-// Partnerships: pick a seat, leave an email, press the button. The site sends it (Mel, 31 October: the site's own Send
+// Partnerships: say who you are, leave an email, press the button. The site sends it (Mel, 31 October: the site's own Send
 // does the sending); the visitor's email app is an optional copy. Counted by channel, never by person.
 (function(){
   var box = document.querySelector('.reach'); if(!box) return;
@@ -18,7 +18,7 @@
   box.querySelector('.r-form').addEventListener('submit', function(e){
     e.preventDefault();
     var msg = box.querySelector('.r-msg');
-    if(!picks.length){ msg.textContent = 'Pick a seat first, so we know where to start.'; return }
+    if(!picks.length){ msg.textContent = 'Pick one first, so we know where to start.'; return }
     var em = box.querySelector('.r-mail'), v = em ? em.value.trim() : '';
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg.textContent = 'Leave your email so we can write back.'; if(em) em.focus(); return }
     var NL = String.fromCharCode(10);

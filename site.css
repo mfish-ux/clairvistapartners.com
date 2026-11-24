@@ -567,7 +567,7 @@ main.hero .words h1 .logo-line{display:block;width:clamp(110px,10vw,160px);heigh
 .hdiff-list p b{display:block;color:var(--obsidian);font-weight:800}
 
 /* ===== page: Partnerships. Mel, 30 Oct: a simple page built the way the side pages are; the intro line and "Who sits at
-   the table" are cut on his word; six seats in one row ===== */
+   the table" are cut on his word; six choices in one row. 24 Nov: the chair and seat lines are cut on his word ===== */
 .reach{margin-top:var(--s4);padding:var(--s3) var(--s3) var(--s2);border-radius:var(--r-card);background:var(--sunk)}
 .reach h2 .ln{display:block}
 .partners .r-ways{grid-template-columns:repeat(6,minmax(0,1fr))}

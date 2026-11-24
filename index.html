@@ -3,443 +3,166 @@
 <head>
 <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clairvista Partners: a dating app for warehouses</title>
-<meta name="description" content="Companies with stuff talk pallets and dates. Warehouses with space talk square feet and rates. We're fluent in both.">
+<title>Prism, by Clairvista Partners</title>
+<meta name="description" content="Where companies with stuff and warehouses with space find each other. See an early look and hear when it opens.">
 <link rel="canonical" href="https://clairvistapartners.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clairvista Partners">
-<meta property="og:title" content="A dating app for warehouses">
-<meta property="og:description" content="Warehouses get lonely too. Companies with stuff talk pallets and dates. Warehouses with space talk square feet and rates. We're fluent in both.">
+<meta property="og:title" content="Prism, by Clairvista Partners">
+<meta property="og:description" content="Where companies with stuff and warehouses with space find each other. See an early look and hear when it opens.">
 <meta property="og:url" content="https://clairvistapartners.com/">
-<meta property="og:image" content="https://clairvistapartners.com/assets/share-dating-app.jpg?v=2">
+<meta property="og:image" content="https://clairvistapartners.com/assets/share-prism.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Warehouses get lonely too. So we built a dating app for warehouses. Ink drawings of the head of operations and the warehouse manager on diner stools, side by side.">
-<meta name="twitter:title" content="A dating app for warehouses">
+<meta property="og:image:alt" content="Prism, by Clairvista. Where companies with stuff and warehouses with space find each other. Beside the words, an example Prism page shows a company's confirmed need and how two buildings fit it.">
+<meta name="twitter:title" content="Prism, by Clairvista Partners">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<style>
-/* The deck's system (concept deck V8, 30 October 2026), carried to the web:
-   white pages, Kinetic Blue the one accent, cartoons as framed ink panels with the blue offset shadow,
-   captions split regular and bold, the deck's word colors (warehouses orange, companies blue, we green),
-   labels in Space Mono. The app sits on a real phone, the one real object on the page, and she is using it. */
-:root{--obsidian:#0A0B10;--white:#FFFFFF;--sunk:#F3F4F6;--blue:#0047FF;--line:#E5E7EB;--line2:#E6E8EE;--muted:#5B5F66;--green:#00815E;--red:#C22626;
-  --m-o:#FC5700;--m-b:#0041BB;--m-g:#00A849;--m-x:#C9CDD6}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--white);color:var(--obsidian);font:400 18px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-p,h1,h2,h3,h4{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.kicker{font:700 13px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-.rule{width:60px;height:3px;background:var(--blue)}
-
-
-/* the first screen: a website hero. The words and the two ways in on the left; her, the live phone and him on the right. */
-.hero{--ph:min(720px,calc(100svh - 206px));--gap:clamp(22px,2.8vw,52px);max-width:1440px;margin:0 auto;padding:clamp(8px,2.4vh,28px) clamp(16px,5vw,80px) 44px;
-  display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:var(--gap);align-items:center}
-.words{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(16px,2.6vh,26px);max-width:640px}
-.words h1{font:400 clamp(32px,min(3.5vw,6.2vh),60px)/1.04 Outfit;letter-spacing:-.035em}
-.words h1 span,.words h1 b{display:block;text-wrap:balance}
-.words h1 b{font-weight:800}
-@keyframes ring{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.3);opacity:0}}
-.phonecol{grid-column:3;grid-row:1;position:relative;align-self:center;scroll-margin-top:12px}
-/* the visitor's line, under the phone, only once the phone is theirs */
-.turn{position:absolute;left:0;right:0;top:100%;margin-top:10px;text-align:center;font:700 10.5px/1 "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);opacity:0;transition:opacity .3s ease}
-.turn.on{opacity:1}
-.turn b{display:block;margin-top:4px;font:400 14px/1.3 Outfit;letter-spacing:0;text-transform:none;color:var(--obsidian)}
-/* the two of them stand on either side of the phone: who they are, their face, their name, what they are doing right now */
-.cast{display:contents}
-.cast .glow{display:none}
-.cast .who{position:relative;z-index:1;grid-row:1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:clamp(150px,11vw,172px);padding:13px 14px 15px;border-radius:18px;border:1px solid var(--line2);background:#fff;box-shadow:0 1px 2px rgba(10,11,16,.05),0 10px 24px -14px rgba(10,11,16,.35);cursor:pointer;text-align:left;transition:transform .25s ease}
-.cast .her{grid-column:2;margin-left:clamp(6px,1.6vw,34px)}
-.cast .him{grid-column:4}
-.cast .who:hover{opacity:1;transform:translateY(-2px)}
-.cast .who .kick{display:block;white-space:nowrap;font:700 10px/1 "Space Mono",monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
-.cast .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--line);opacity:.55;filter:grayscale(1);transition:border-color .4s ease,opacity .4s ease,filter .4s ease}
-.cast .who b{display:block;font:700 14px/1.2 Outfit;white-space:normal}
-.cast .who i{display:block;margin-top:3px;font:400 13px/1.3 Outfit;font-style:normal;color:var(--muted);white-space:normal;transition:color .3s ease}
-.cast .who .st{display:flex;align-items:flex-start;gap:6px}
-.cast .who .st:before{margin-top:4px}
-.hero[data-scene="her"] .cast .her,.hero[data-scene="his"] .cast .him,.hero[data-scene="talk"] .cast .who,.hero[data-scene="match"] .cast .who{opacity:1}
-.hero[data-scene="her"] .cast .her img,.hero[data-scene="his"] .cast .him img,.hero[data-scene="talk"] .cast .who img,.hero[data-scene="match"] .cast .who img{border-color:var(--blue);opacity:1;filter:none}
-.hero[data-scene="her"] .cast .her .ring,.hero[data-scene="his"] .cast .him .ring{animation:ring 2s ease-out infinite}
-.hero[data-scene="her"] .cast .her i,.hero[data-scene="his"] .cast .him i,.hero[data-scene="match"] .cast .who i{color:var(--obsidian)}
-/* at the match, thin bands of light run from each of them to the phone, the one place orange, green and blue appear */
-.cast .who:after{content:"";position:absolute;top:57px;width:calc(var(--gap) + 6px);height:6px;z-index:-1;background:linear-gradient(var(--m-o) 0 2px,var(--m-g) 2px 4px,var(--m-b) 4px 6px);transform:scaleX(0);transition:transform 1.6s cubic-bezier(.3,0,.2,1)}
-.cast .her:after{left:calc(100% - 2px);transform-origin:left}
-.cast .him:after{right:calc(100% - 2px);transform-origin:right}
-.hero[data-scene="match"] .cast .who:after{transform:scaleX(1)}
-.glow{position:absolute;left:8%;right:8%;top:50%;margin-top:-3px;height:6px;background:linear-gradient(var(--m-o) 0 2px,var(--m-g) 2px 4px,var(--m-b) 4px 6px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);transform:scaleX(0);transition:transform 1.6s cubic-bezier(.3,0,.2,1)}
-.hero[data-scene="match"] .glow{transform:scaleX(1)}
-
-/* ===== her phone: a real device, the deck's blue shadow under it ===== */
-.device{position:relative;height:var(--ph);aspect-ratio:.487;border-radius:calc(var(--ph) * .078);padding:calc(var(--ph) * .015);
-  background:linear-gradient(150deg,#4a4d56 0%,#1b1c22 18%,#0e0f13 50%,#24262d 82%,#55585f 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 3px #08090c,8px 8px 0 var(--blue),0 34px 60px -26px rgba(10,11,16,.55),0 10px 22px -12px rgba(10,11,16,.4)}
-.device:before,.device:after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#1a1b20,#5a5d65)}
-.device:before{left:-3px;top:20%;height:7%;box-shadow:0 calc(var(--ph) * .085) 0 #2a2c33,0 calc(var(--ph) * -.07) 0 0 #2a2c33}
-.device:after{right:-3px;top:27%;height:11%;background:linear-gradient(270deg,#1a1b20,#5a5d65)}
-.screen{position:relative;height:100%;border-radius:calc(var(--ph) * .064);background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.screen:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%);pointer-events:none;z-index:9}
-.island{position:absolute;top:calc(var(--ph) * .016);left:50%;transform:translateX(-50%);width:31%;height:calc(var(--ph) * .039);background:#000;border-radius:999px;z-index:8}
-.status{flex:none;height:calc(var(--ph) * .068);display:flex;align-items:center;justify-content:space-between;padding:calc(var(--ph) * .012) 9% 0 11%;font:600 14px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#000}
-.status svg{height:11px;width:auto;display:block}
-.status .icons{display:flex;gap:5px;align-items:center}
-.home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:3px;background:#0A0B10;z-index:8}
-.appview{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 14px;scrollbar-width:none;position:relative}
-.appview::-webkit-scrollbar{display:none}
-.appbar{position:sticky;top:0;z-index:3;display:flex;align-items:baseline;justify-content:space-between;padding:4px 16px 10px;margin:0 -14px;background:#fff}
-.appbar .name{font:900 21px/1 Outfit;letter-spacing:-.02em}
-.appbar .who{display:none;font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-
-/* the profile: tap through his photos, then his details and prompts */
-.gallery{position:relative;border-radius:16px;overflow:hidden;background:var(--sunk);border:1px solid var(--line2)}
-.gallery img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 40%}
-.gallery .pager{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px;z-index:2}
-.gallery .pager i{flex:1;height:3px;border-radius:2px;background:rgba(10,11,16,.18)}
-.gallery .pager i.on{background:rgba(10,11,16,.78)}
-.gallery .zone{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;cursor:pointer;z-index:2;padding:0}
-.gallery .zone.l{left:0}.gallery .zone.r{right:0}
-.gallery .tagline{position:absolute;left:0;right:0;bottom:0;padding:38px 12px 10px;background:linear-gradient(0deg,rgba(255,255,255,.97) 34%,rgba(255,255,255,0));z-index:1}
-.nm{display:flex;align-items:center;gap:6px;font:800 19px/1.1 Outfit}
-.nm svg{width:16px;height:16px;flex:none}
-.line{margin-top:4px;font:600 12.5px/1.25 Outfit;color:var(--muted);display:flex;align-items:center;gap:6px}
-.line i{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
-.rows{list-style:none;margin:10px 0 0;padding:0}
-.rows li{display:flex;align-items:baseline;gap:9px;padding:6px 0;border-top:1px solid var(--line2)}
-.rows li:first-child{border-top:0}
-.rows li i{flex:0 0 18px;height:7px;border-radius:4px;position:relative;top:-1px}
-.rows li span{flex:0 0 78px;font:700 13px Outfit}
-.rows li em{font:400 13px/1.3 Outfit;font-style:normal;color:#3A3F4B}
-.quiz .rows li{animation:in .35s ease both}
-@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.prompts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.prompt{position:relative;background:var(--sunk);border-radius:14px;padding:12px 46px 13px 13px}
-.prompt span{display:block;font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.prompt b{display:block;margin-top:4px;font:800 18px/1.2 Outfit}
-.prompt em{display:block;font:400 14px/1.35 Outfit;font-style:normal;margin-top:5px;padding-left:16px;position:relative}
-.prompt em:before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--obsidian)}
-.heart{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .15s ease}
-.heart svg{width:15px;height:15px}
-.heart.on{background:var(--blue);border-color:var(--blue)}
-.heart.on path{fill:#fff;stroke:#fff}
-.heart.pop{transform:scale(1.35)}
-.choose{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;margin:12px -14px 0;padding:14px 14px 22px;background:linear-gradient(0deg,#fff 72%,rgba(255,255,255,0))}
-.pass{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s ease}
-.pass svg{width:16px;height:16px}
-.pass:active{transform:scale(.92)}
-.btn{min-height:46px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 15px/1 Outfit;cursor:pointer;padding:0 18px;white-space:nowrap;transition:transform .1s ease,background .15s ease}
-.btn:hover{background:#0039CC}
-.btn:active{transform:scale(.97)}
-.choose .btn{flex:1}
-.btn.quiet{background:#fff;color:var(--muted);border:1px solid var(--line)}
-.reply{display:none;margin-top:10px;border-left:4px solid var(--blue);background:var(--sunk);padding:9px 11px;font:400 13.5px/1.4 Outfit;border-radius:0 10px 10px 0}
-.reply b{display:block;font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
-.example.said .reply{display:block}
-.example.said .choose{display:none}
-.example{transition:transform .25s ease,opacity .25s ease}
-.example.away{transform:translateX(-30px) rotate(-4deg);opacity:0}
-
-/* the like sheet and the match, over the screen */
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(10,11,16,.18);padding:16px 16px 26px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.sheet.open{transform:none}
-.dim{position:absolute;inset:0;z-index:5;background:rgba(10,11,16,.28);opacity:0;pointer-events:none;transition:opacity .3s ease}
-.dim.open{opacity:1;pointer-events:auto}
-.sheet .quote{background:var(--sunk);border-radius:12px;padding:10px 12px}
-.sheet .quote span{display:block;font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.sheet .quote b{display:block;margin-top:3px;font:800 15px/1.2 Outfit}
-.sheet input{margin-top:10px;width:100%;font:400 15px/1.3 Outfit;color:var(--obsidian);border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
-.sheet input:focus{outline:none;border-color:var(--blue)}
-.sheet .btn{width:100%;margin-top:10px}
-.match{position:absolute;inset:0;z-index:7;background:var(--obsidian);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s ease}
-.match.open{opacity:1;pointer-events:auto}
-.match .k{font:700 10px "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#4E7AFF}
-.match h3{margin-top:8px;font:900 34px/1 Outfit;letter-spacing:-.02em}
-.match .pair{display:flex;align-items:center;margin-top:22px}
-.match .pair img{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
-.match .pair img+img{margin-left:-14px}
-.match p{margin-top:16px;font:400 15px/1.4 Outfit;color:#C9CDD6}
-.match p b{color:#fff}
-.match .yours{margin-top:22px;display:flex;flex-direction:column;gap:8px;width:100%}
-.match .yours .btn{width:100%}
-.match .yours .btn.ghost{background:transparent;border:1px solid #3A3D47;color:#fff}
-
-/* his phone: the notification and the chat */
-.device{transition:transform .3s ease}
-.notif{position:absolute;top:calc(var(--ph) * .058);left:8px;right:8px;z-index:7;display:flex;gap:10px;align-items:center;background:rgba(246,247,249,.97);border-radius:18px;padding:10px 12px;box-shadow:0 12px 30px rgba(10,11,16,.25);transform:translateY(-150%);transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-.notif.open{transform:none}
-.notif img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none}
-.notif b{display:block;font:700 10px/1.2 "Space Mono",monospace;letter-spacing:.12em;color:var(--blue)}
-.notif span{display:block;margin-top:2px;font:600 13.5px/1.3 Outfit}
-.notif em{margin-left:auto;align-self:flex-start;font:500 11px Outfit;font-style:normal;color:#8A8F99}
-.chat{position:absolute;left:0;right:0;bottom:0;top:calc(var(--ph) * .068);z-index:6;background:#fff;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-.chat.open{transform:none}
-.chead{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid var(--line2)}
-.cback{border:0;background:none;font:400 30px/1 Outfit;color:var(--blue);cursor:pointer;padding:0 6px 0 0}
-.chead img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--blue)}
-.chead b{display:block;font:800 15px/1.1 Outfit}
-.chead span{font:600 11px Outfit;color:var(--muted)}
-.msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px 12px}
-.msg{max-width:80%;padding:9px 13px;border-radius:18px;font:500 15px/1.32 Outfit;animation:in .3s ease both}
-.msg.them{align-self:flex-start;background:var(--sunk);border-bottom-left-radius:6px}
-.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
-.msg.book{align-self:center;max-width:92%;text-align:center;background:#fff;border:1px solid #C7D4FF;border-radius:14px}
-.msg.book i{display:block;margin-bottom:3px;font:700 9px "Space Mono",monospace;letter-spacing:.12em;font-style:normal;color:var(--blue)}
-.liked{align-self:flex-start;max-width:85%;font:600 11.5px/1.3 Outfit;color:var(--muted);padding:0 4px;animation:in .3s ease both}
-.liked b{color:var(--obsidian)}
-.msg.dots{display:inline-flex;gap:4px;padding:13px 14px}
-.msg.dots i{width:7px;height:7px;border-radius:50%;background:#9AA0AE;animation:blink 1s infinite}
-.msg.me.dots i{background:#C9D6FF}
-.msg.dots i:nth-child(2){animation-delay:.15s}.msg.dots i:nth-child(3){animation-delay:.3s}
-@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.cbar{padding:8px 12px 24px;border-top:1px solid var(--line2)}
-.cin{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:400 14px Outfit;color:#9AA0AE}
-
-/* her fingertip, the way app demos show a touch */
-.finger{position:absolute;z-index:10;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(10,11,16,.16);border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(10,11,16,.25);pointer-events:none;opacity:0;transition:opacity .2s ease,transform .15s ease}
-.finger.on{opacity:1}
-.finger.press{transform:scale(.78)}
-
-/* the questionnaire, on the same screen */
-.quiz{display:none;padding-bottom:28px}
-.phonecol.asking .example{display:none}
-.phonecol.asking .quiz{display:block}
-.qtop{display:flex;align-items:center;gap:10px;padding:2px 0 8px}
-.qtop .back{border:0;background:none;padding:4px 0;font:700 13px Outfit;color:var(--muted);cursor:pointer}
-.prog{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
-.qtop .count{font:700 9px "Space Mono",monospace;letter-spacing:.1em;color:var(--muted)}
-.mine{border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
-.mine .k{font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.mine b{display:block;margin-top:3px;font:800 17px/1.15 Outfit}
-.ask{margin-top:12px}
-.ask .who2{font:700 9px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.ask h4{margin-top:4px;font:800 21px/1.15 Outfit;outline:none}
-.ask .sub{margin-top:3px;font:400 13.5px/1.35 Outfit;color:var(--muted)}
-.answers{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 14px;border:1px solid var(--obsidian);border-radius:999px;background:#fff;font:700 14px/1 Outfit;color:var(--obsidian);cursor:pointer;transition:background .12s ease,color .12s ease}
-.chip:hover,.chip[aria-pressed=true]{background:var(--obsidian);color:#fff}
-.typed{display:grid;gap:8px;width:100%}
-.typed input{font:400 16px/1.3 Outfit;color:var(--obsidian);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
-.typed input:focus{outline:none;border-color:var(--blue)}
-.typed input.bad{border-color:var(--red)}
-.err{font:700 12.5px/1.3 Outfit;color:var(--red)}
-.typed .btn{justify-self:start}
-.acts2{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
-.fine{margin-top:10px;font:400 12px/1.45 Outfit;color:var(--muted)}
-
-
-@media (max-width:960px){
-  .hero{--ph:min(600px,calc(100svh - 150px));grid-template-columns:minmax(0,1fr);row-gap:26px;padding-top:4px;padding-bottom:40px}
-  .words{grid-column:auto;grid-row:auto;order:1;max-width:none}
-  .cast{display:flex;position:relative;justify-content:space-between;gap:12px;order:2}
-  .cast .glow{display:block}
-  .cast .who{grid-column:auto;grid-row:auto;margin:0;flex-direction:row;align-items:center;gap:10px;width:auto;max-width:49%;padding:7px 16px 7px 7px;border-radius:999px}
-  .cast .who .kick,.cast .who:after{display:none}
-  .cast .who img{width:42px;height:42px}
-  .cast .who b{font-size:13.5px;white-space:nowrap}
-  .cast .who i{margin-top:2px;font-size:12px;white-space:nowrap}
-  .cast .who .st:before{margin-top:1px}
-  .phonecol{grid-column:auto;grid-row:auto;order:3;justify-self:center}
-}
-@media (max-width:540px){.cast{flex-direction:column;align-items:flex-start;gap:10px}.cast .who{max-width:none}.cast .him{align-self:flex-end}.cast .glow{display:none}}
-@media (max-width:380px){.hero{--ph:540px}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-
-/* Mel, 30 Oct: "its too close to a pride flag and it lacks our personality. where is the watercolor neon?" -- the light is
-   paint: the deck's three colors sampled from the drawing, laid as a fan that grows out of the phone toward each card,
-   with a painted edge (#paint) and a faint bloom under it. Bands stacked orange, green, blue, the way the drawing has them. */
-.cast .who:before,.cast .who:after{content:"";position:absolute;top:47px;z-index:-1;height:24px;width:calc(var(--gap) + 10px);background:linear-gradient(var(--m-o) 0 31%,#fff 31% 35%,var(--m-g) 35% 65%,#fff 65% 69%,var(--m-b) 69% 100%);transform:scaleX(0);transition:transform 1.6s cubic-bezier(.3,0,.2,1)}
-.cast .her:before,.cast .her:after{left:calc(100% - 6px);transform-origin:right;clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)}
-.cast .him:before,.cast .him:after{right:calc(100% - 6px);transform-origin:left;clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
-.cast .who:after{filter:url(#paint);mix-blend-mode:multiply}
-.cast .who:before{clip-path:none;filter:blur(6px);opacity:.42;top:41px;height:36px}
-.hero[data-scene="match"] .cast .who:before,.hero[data-scene="match"] .cast .who:after{transform:scaleX(1)}
-.glow{height:14px;margin-top:-7px;background:linear-gradient(var(--m-o) 0 31%,#fff 31% 35%,var(--m-g) 35% 65%,#fff 65% 69%,var(--m-b) 69% 100%);filter:url(#paint);mix-blend-mode:multiply}
-
-/* Mel, 30 Oct: "has the new prism graphic been run through figma? It looks bad" -- it had not; it was CSS. Now the beam is
-   the illustrator's (Figma 240:2): one painted beam on white, narrow at the phone and fanning toward the card, laid on the
-   paper with multiply so the white disappears. Her side uses the mirrored copy. The bloom is the same picture, blurred. */
-.cast .who:before,.cast .who:after{background:url(assets/light-beam-clear.webp) no-repeat center/100% 100%;clip-path:none;filter:none;mix-blend-mode:normal;height:26px;top:46px}
-.cast .her:before,.cast .her:after{background-image:url(assets/light-beam-clear-left.webp)}
-.cast .who:before{filter:blur(7px);opacity:.5;height:40px;top:39px}
-.glow{background:url(assets/light-beam-clear.webp) no-repeat center/100% 100%;filter:none;mix-blend-mode:normal;height:16px;margin-top:-8px}
-
-/* Mel, 30 Oct: "the user should just have a much better UI experience navigating his or her profiles" -- whose eyes you
-   look through is two pills in the app bar; the photos get visible arrows, swipe and arrow keys; pass goes to the next
-   warehouse profile, so the three markets can be browsed; the pills step aside while the visitor makes their own profile */
-.appbar{align-items:center}
-.eyes{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--sunk)}
-.eye{border:0;background:transparent;border-radius:999px;padding:7px 10px;font:700 11px/1 Outfit;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
-.eye.on{background:#fff;color:var(--obsidian);box-shadow:0 1px 2px rgba(10,11,16,.14)}
-.eye:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.phonecol.asking .eyes{display:none}
-.phonecol.asking .appbar .who{display:block}
-.gallery .pager{top:10px;gap:4px}
-.gallery .pager i{height:4px}
-.gallery .arrow{position:absolute;top:50%;z-index:1;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line2);color:var(--obsidian);font:400 24px/26px Outfit;text-align:center;pointer-events:none;box-shadow:0 1px 3px rgba(10,11,16,.18)}
-.gallery .arrow.l{left:8px}.gallery .arrow.r{right:8px}
-.gallery{touch-action:pan-y}
-.pass{width:46px;height:46px}
-/* the 'Your turn' hint takes the early-look line's place under the phone instead of landing on top of it */
-.turn.on+.early-look{visibility:hidden}
-
-/* Mel, 31 Oct, round 1 ("Go, yes to all three") */
-.cast .who .ring{position:absolute;left:14px;top:13px;width:56px;height:56px;border-radius:50%;border:2px solid var(--blue);opacity:0;pointer-events:none}
-.cast .who:hover img,.cast .who:focus-visible img{opacity:1;filter:none}
-.hero.paused .cast .who .ring,.hero.offscreen .cast .who .ring{animation:none}
-/* the phone's hidden layers never take keyboard focus, and focus can never scroll its screen */
-.screen{overflow:clip}
-/* while the story plays the phone is a picture: a finger or a wheel on it scrolls the page. A tap makes it the visitor's */
-.screen.live .appview{overflow-y:hidden}
-/* fields never render under 16px, so an iPhone does not zoom the page when one is tapped */
-.appview .typed input{font-size:max(16px,calc(16px / var(--z,1)))}
-.sheet input{font-size:16px}
-/* Mel, 31 Oct: "change the copy under the landing page iphone ... to something like coming soon and make it cool and
-   attractive and aligned with the banner thing in spirit": a small obsidian pill that speaks like the Prism strip on the
-   other pages (its kicker, its name), without a second Prism card beside the phone */
-.phonecol .early-look{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:28px auto 0;padding:11px 20px 11px 16px;border-radius:999px;background:var(--obsidian);color:#fff;font:400 13.5px/1 Outfit;letter-spacing:-.01em;text-align:left;box-shadow:0 12px 26px -16px rgba(10,11,16,.6)}
-.phonecol .early-look .el-k{display:inline-flex;align-items:center;gap:7px;font:700 10px/1 "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FB0FF}
-.phonecol .early-look .el-k:before{content:"";width:6px;height:6px;border-radius:50%;background:#8FB0FF;animation:soonblink 2.4s ease-in-out infinite}
-.phonecol .early-look b{font-weight:800}
-@keyframes soonblink{0%,100%{opacity:1}50%{opacity:.3}}
-/* Mel, 31 Oct, round 2, phone polish: every control in the phone is at least 44px under a finger as rendered */
-.eye,.cback,.qtop .back{position:relative}
-.eye:after,.heart:after,.cback:after,.qtop .back:after{content:"";position:absolute;inset:-8px}
-.qtop .back:after{inset:-13px -10px}
-.appview .chip,.appview .btn{min-height:calc(44px / var(--z,1))}
-.appview .pass{width:calc(46px / var(--z,1));height:calc(46px / var(--z,1))}
-@media (orientation:landscape) and (max-height:500px){main.hero{--ph:480px!important}}
-@media (max-width:960px){
-  .cast .who .ring{left:7px;top:7px;width:42px;height:42px}
-  /* on phones the two of them sit on a counter line right on top of the phone, so they and the story share one view,
-     the way they flank the phone on a laptop; their cards follow the phone */
-  .hero>.home-figs{order:2;justify-self:center;margin:0 0 -14px!important}
-  .phonecol{order:3}
-  .cast{order:4}
-  /* the chat card waits below the phone and their cards, so the phone reaches the first screen: 9 of 22 phone views
-     stopped before it (Clarity, 31 Oct to 2 Nov; Mel, 2 Nov: "Yes, build them") */
-  .words{display:contents}
-  .words>*{order:1;justify-self:start}
-  /* the phone's first screen (Mel, 2 Nov, the plan: it ends after the two of them; the Prism phone opens the second
-     screen). One budget, measured on a 390 by 664 iPhone screen: tighter gaps, the logo line and the bands a little
-     closer, the cost line at the site's 13 px size, and the two of them drawn at 112 px instead of 124 */
-  main.hero{row-gap:18px}
-  .words>.cap,.words>.ways{margin-top:calc(clamp(16px,2.6vh,26px) - 18px)}
-  main.hero .words h1 .logo-line{margin:12px 0}
-  main.hero .cap.dia .d,main.hero .cap.dia .fl{padding-top:10px}
-  main.hero .words>.cost{font-size:13px;line-height:1.3}
-  main.hero>.home-figs .s-fig img{height:112px}
-  .words>.slow{order:5;margin-top:0}
-}
-
-/* the line, 2 Nov: two voices side by side (hers left, his right, the way they sit) and ours under both.
-   Each voice gets its own thin band of light: companies blue, warehouses orange, us green (Mel, 28 Oct). The bands
-   draw in reading order so the eye goes left, right, down; the words are never hidden while they draw. */
-.cap.dia,.words>.cap.dia{justify-self:stretch;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(16px,2vw,28px);row-gap:clamp(12px,1.8vh,18px);max-width:600px}
-.cap.dia .d{position:relative;padding-top:13px;font:400 clamp(16px,1.35vw,20px)/1.38 Outfit;color:var(--muted);cursor:default}
-.cap.dia .d b{font:700 .9em/1.38 "Space Mono",monospace;letter-spacing:-.02em;color:var(--obsidian)}
-.cap.dia .fl{grid-column:1/-1;position:relative;padding-top:13px;font:800 clamp(22px,1.9vw,28px)/1.1 Outfit;letter-spacing:-.03em;color:var(--obsidian)}
-.cap.dia .d:before,.cap.dia .fl:before{content:"";position:absolute;left:0;top:0;width:56px;height:3.5px;transform-origin:left;transform:scaleX(0);animation:logoline .5s cubic-bezier(.5,0,.2,1) forwards}
-.cap.dia .d1:before{background:#0047FF;animation-delay:1.1s}
-.cap.dia .d2:before{background:#FC5700;animation-delay:1.5s}
-.cap.dia .fl:before{background:#00A849;animation-delay:1.9s}
-@media (hover:hover){.cap.dia .d:hover:before{width:100%;transition:width .35s ease}}
-@media (prefers-reduced-motion:reduce){.cap.dia .d:before,.cap.dia .fl:before{animation:none;transform:none}}
-</style>
+<link rel="stylesheet" href="prism.css">
 <script src="capture.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="paint" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3"/></filter></svg>
-
-
+<!-- Home page: Prism, by Clairvista (24 November 2026). Its own styles are in prism.css. -->
 <header class="bar"><a class="brand" href="./"><img src="assets/logo.png" alt="Clairvista Partners" width="132" height="38"></a><nav class="nav" aria-label="Site"><a href="companies.html" data-goatcounter-click="nav-i-have-stuff">I have stuff</a><a href="warehouses.html" data-goatcounter-click="nav-i-have-space">I have space</a><a href="how-it-works.html" data-goatcounter-click="nav-how">How it works</a><a href="about.html" data-goatcounter-click="nav-about">About</a><a href="partners.html" data-goatcounter-click="nav-partners">Partnerships</a></nav><button class="talk" type="button" data-leaflet data-goatcounter-click="open-easy-call-top" title="There are plenty of fish in the sea.">Let&#39;s talk</button></header>
 
-<main class="hero" id="hero" data-scene="her">
-  <div class="words">
-    <h1><span>Warehouses get lonely too.</span><span class="logo-line" aria-hidden="true"></span> <b>So we built a dating app for warehouses.</b></h1>
-    <p class="cap dia"><span class="d d1">Companies with stuff talk <b>pallets and dates.</b></span> <span class="d d2">Warehouses with space talk <b>square feet and rates.</b></span> <b class="fl">We're fluent in both.</b></p>
-    <div class="ways">
-      <a class="way" href="companies.html" data-goatcounter-click="way-i-have-stuff">I have stuff</a>
-      <a class="way primary" href="warehouses.html" data-goatcounter-click="way-i-have-space">I have space</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="pr-bldg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0047FF"/><path d="M9.5 16.5L16 10.5l6.5 6V23h-13z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<main class="prism">
+
+  <!-- 1. First screen: the words, then the product look -->
+  <section class="pr-hero wrap" aria-labelledby="pr-h1">
+    <div class="pr-words">
+      <p class="pr-kick">Prism, by Clairvista</p>
+      <h1 id="pr-h1">Where companies with stuff and warehouses with space <b>find each other.</b></h1>
+      <span class="pr-rule" aria-hidden="true"></span>
+      <p class="pr-sub">We go hunting for demand. <b>Before anyone starts looking.</b></p>
+      <button class="way primary pr-join" type="button" id="pr-join" data-goatcounter-click="home-early-list-top">Join the early list</button>
+      <p class="pr-joinnote">No cost to look. Any fee is agreed before we introduce you.</p>
     </div>
-    <p class="cost">No cost to look. Any fee is agreed before we introduce you.</p>
-    <p class="slow"><svg class="slow-i" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8.5A3.5 3.5 0 0 1 9.5 5h13A3.5 3.5 0 0 1 26 8.5v9a3.5 3.5 0 0 1-3.5 3.5H14l-6 5v-5.2A3.5 3.5 0 0 1 6 17.5z" fill="none" stroke="#0A0B10" stroke-width="2" stroke-linejoin="round"/><path d="M11 11.5h10M11 15.5h6" stroke="#0047FF" stroke-width="2" stroke-linecap="round"/></svg><span>Prefer to take it slow?</span> <button type="button" data-goatcounter-click="open-easy-call-home">Let's chat and see if there's chemistry.</button></p>
-  </div>
 
-  <div class="s-figs home-figs"><figure class="s-fig her" data-go="companies.html" data-say="I have stuff"><img src="assets/fig-her-a.webp" alt="Ink drawing of the head of operations on a diner stool, searching her phone"></figure><figure class="s-fig him" data-go="warehouses.html" data-say="I have space"><img src="assets/fig-him-b.webp" alt="Ink drawing of the warehouse manager on a diner stool, phone in hand, scratching his head"></figure></div>
+    <figure class="pr-look">
+      <div class="pr-card" role="img" aria-label="An example Prism page. A food company has confirmed that it needs 1,000 pallet positions from March for three years. A quiet map shows the need as a dashed circle, with your building A fitting all 7 needs and your building B fitting 4 of 7. Below are the fit and the timing, and three small choices: Respond, Ask a question first, and Pass.">
+        <div class="pr-head"><b>Confirmed need</b><span class="pr-tag">Example</span></div>
+        <p class="pr-sentence">A food company needs 1,000 pallet positions near your building, from March, for three years.</p>
 
-  <aside class="phonecol" id="side" aria-label="Her phone, on the Prism app">
-    <div class="device">
-      <div class="screen" id="screen">
-        <div class="island"></div>
-        <div class="status" aria-hidden="true"><span id="clock">9:41</span><span class="icons">
-          <svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
-          <svg viewBox="0 0 16 11"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.4l1.2-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .6 3.3l1.2 1.3A8.8 8.8 0 0 1 8 2.2zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.8A7.2 7.2 0 0 0 8 3.8a7.2 7.2 0 0 0-5 2l1.2 1.3c1-.9 2.3-1.5 3.8-1.5zM8 9l2-2.1a2.9 2.9 0 0 0-4 0z"/></svg>
-          <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
-        </span></div>
-        <div class="appview" id="appview">
-          <div class="appbar"><span class="name">Prism</span><span class="who" id="c-who">What she sees</span><div class="eyes" role="tablist" aria-label="Whose phone"><button class="eye on" type="button" role="tab" aria-selected="true" data-side="have" data-goatcounter-click="eyes-what-she-sees">What she sees</button><button class="eye" type="button" role="tab" aria-selected="false" data-side="need" data-goatcounter-click="eyes-what-he-sees">What he sees</button></div></div>
+        <div class="pr-map">
+          <svg class="pr-map-w" viewBox="0 0 480 210" aria-hidden="true" focusable="false">
+            <rect width="480" height="210" fill="#F3F4F6"/>
+            <path d="M-10 204C90 176 150 124 235 92S385 40 495 12" fill="none" stroke="#D9DCE3" stroke-width="8" stroke-linecap="round"/>
+            <path d="M36 -5C74 40 112 76 124 116S146 180 170 220" fill="none" stroke="#E3E5EA" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-5 92L495 66" fill="none" stroke="#E3E5EA" stroke-width="5"/>
+            <path d="M300 -5C312 60 330 120 348 220" fill="none" stroke="#E3E5EA" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="150" cy="140" r="46" fill="#0047FF" fill-opacity=".13" stroke="#0047FF" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M192 122L375 43" fill="none" stroke="#0047FF" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <use href="#pr-bldg" x="374" y="20" width="32" height="32"/>
+            <text x="360" y="27" text-anchor="end" class="pr-n">Your building A</text>
+            <text x="360" y="44" text-anchor="end" class="pr-s">fits 7 of 7 · about 30 min away</text>
+            <use href="#pr-bldg" x="180" y="124" width="32" height="32"/>
+            <text x="222" y="138" class="pr-n">Your building B</text>
+            <text x="222" y="155" class="pr-s">fits 4 of 7 · about 6 min away</text>
+            <text x="150" y="204" text-anchor="middle" class="pr-need">Their need</text>
+          </svg>
+          <svg class="pr-map-p" viewBox="0 0 343 270" aria-hidden="true" focusable="false">
+            <rect width="343" height="270" fill="#F3F4F6"/>
+            <path d="M-10 262C60 226 110 170 170 130S290 60 355 24" fill="none" stroke="#D9DCE3" stroke-width="8" stroke-linecap="round"/>
+            <path d="M30 -5C60 56 84 100 92 150S106 232 124 280" fill="none" stroke="#E3E5EA" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-5 112L350 84" fill="none" stroke="#E3E5EA" stroke-width="5"/>
+            <path d="M230 -5C240 80 252 160 266 280" fill="none" stroke="#E3E5EA" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="89" cy="190" r="52" fill="#0047FF" fill-opacity=".13" stroke="#0047FF" stroke-width="2" stroke-dasharray="6 5"/>
+            <path d="M131 159L289 53" fill="none" stroke="#0047FF" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <use href="#pr-bldg" x="286" y="28" width="32" height="32"/>
+            <text x="278" y="34" text-anchor="end" class="pr-n">Your building A</text>
+            <text x="278" y="51" text-anchor="end" class="pr-s">fits 7 of 7 · about 30 min away</text>
+            <use href="#pr-bldg" x="125" y="174" width="32" height="32"/>
+            <text x="165" y="187" class="pr-n">Your building B</text>
+            <text x="165" y="204" class="pr-s">fits 4 of 7 · about 6 min away</text>
+            <text x="89" y="262" text-anchor="middle" class="pr-need">Their need</text>
+          </svg>
+        </div>
 
-          <div class="example" id="example">
-            <div class="gallery" id="gallery">
-              <img id="g-img" src="assets/lehigh-dc.webp" alt="">
-              <div class="pager" id="g-pager" aria-hidden="true"></div>
-              <button class="zone l" type="button" aria-label="Previous photo" data-goatcounter-click="photo-back"></button>
-              <button class="zone r" type="button" aria-label="Next photo" data-goatcounter-click="photo-next"></button><span class="arrow l" aria-hidden="true">&lsaquo;</span><span class="arrow r" aria-hidden="true">&rsaquo;</span>
-              <div class="tagline">
-                <div class="nm"><span id="c-name"></span><svg viewBox="0 0 16 16" aria-label="Verified"><circle cx="8" cy="8" r="8" fill="#0047FF"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="line" id="g-line"></div>
-              </div>
+        <div class="pr-tiles">
+          <div class="pr-tile">
+            <p class="pr-tk">How your buildings fit</p>
+            <div class="pr-viz" aria-hidden="true">
+              <div class="pr-row"><span class="pr-rl">A</span><span class="pr-blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="pr-row"><span class="pr-rl">B</span><span class="pr-blocks"><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="none"></i></span></div>
             </div>
-            <ul class="rows" id="c-rows"></ul>
-            <div class="prompts" id="c-prompts"></div>
-            <div class="choose"><button class="pass" type="button" aria-label="Pass" data-goatcounter-click="hero-card-pass"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#5B5F66" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="btn hello" type="button" data-goatcounter-click="hero-card-say-hello">Say hello</button></div>
-            <p class="reply"><b>Prism</b>Your turn. Make your own profile: <a href="#side" data-start="need" data-goatcounter-click="hero-reply-i-have-stuff">I have stuff</a> or <a href="#side" data-start="have" data-goatcounter-click="hero-reply-i-have-space">I have space</a>.</p>
+            <p class="pr-tl"><span>Building A fits all 7 needs.</span> <span>Building B fits 4 of 7.</span></p>
           </div>
-
-          <div class="quiz" id="quiz">
-            <div class="qtop"><button class="back" type="button" id="q-back">Back</button><div class="prog" aria-hidden="true"><i id="q-prog"></i></div><span class="count" id="q-count"></span></div>
-            <div class="mine"><span class="k" id="m-kind"></span><b id="m-title"></b><ul class="rows" id="m-rows"></ul></div>
-            <div class="ask" id="ask" aria-live="polite"></div>
+          <div class="pr-tile">
+            <p class="pr-tk">When</p>
+            <div class="pr-viz" aria-hidden="true"><div class="pr-bar"><i></i></div></div>
+            <p class="pr-tl">Move in March. Stay three years.</p>
           </div>
         </div>
 
-        <div class="dim" id="dim"></div>
-        <div class="sheet" id="sheet" aria-hidden="true" inert>
-          <div class="quote"><span id="s-q"></span><b id="s-a"></b></div>
-          <input id="s-in" placeholder="Add a comment" aria-label="Add a comment">
-          <button class="btn" type="button" id="s-send" data-goatcounter-click="like-sent">Send like</button>
+        <div class="pr-act">
+          <div class="pr-chips"><span>Respond</span><span>Ask a question first</span><span>Pass</span></div>
+          <p class="pr-free">Responding is free. If you pass, no one is told.</p>
         </div>
-        <div class="match" id="match" aria-live="polite" inert>
-          <span class="k">Prism</span>
-          <h3>It's a match.</h3>
-          <div class="pair"><img id="mt-a" src="assets/card-company.webp" alt=""><img id="mt-b" src="assets/his/1-dock-doors.webp" alt=""></div>
-          <p id="mt-line">He liked you back in <b>0.4 seconds</b>.</p>
-          <div class="yours"><button class="btn" type="button" data-start="need" data-goatcounter-click="match-i-need-space">I have stuff. Make my profile.</button><button class="btn ghost" type="button" data-start="have" data-goatcounter-click="match-i-run-warehouses">I have space. Make its profile.</button></div>
-        </div>
-        <div class="notif" id="notif" aria-live="polite"><img src="assets/card-company.webp" alt=""><div><b>PRISM</b><span id="nt-text"></span></div><em>now</em></div>
-        <div class="chat" id="chat" aria-label="Chat" inert>
-          <div class="chead"><button class="cback" type="button" id="c-back" aria-label="Back to the profile">&lsaquo;</button><img id="ch-img" src="assets/card-company.webp" alt=""><div><b id="ch-name">Mild Panic Hot Sauce</b><span>Matched on Prism</span></div></div>
-          <div class="msgs" id="msgs"></div>
-          <div class="cbar"><div class="cin">Message</div></div>
-        </div>
-        <div class="finger" id="finger"></div>
-        <div class="home"></div>
       </div>
+      <figcaption class="pr-cap"><span class="pr-whose">What a warehouse sees.</span> An early look. Prism will change as we build it.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. The two sides -->
+  <section class="pr-sides wrap" aria-label="Two ways in">
+    <div class="pr-pair">
+      <article class="pr-side">
+        <h2>You have space. <b>We find who needs it.</b></h2>
+        <p class="pr-promise">We can bring you a company that has already confirmed what it needs, before it starts looking.</p>
+        <ul class="pr-three">
+          <li>The company itself confirms what it needs.</li>
+          <li>See how your buildings fit, line by line.</li>
+          <li>Respond, ask a question or pass. If you pass, no one is told.</li>
+        </ul>
+        <p class="pr-cost">No cost to look. Any fee is agreed before we introduce you.</p>
+        <a class="way primary" href="warehouses.html" data-goatcounter-click="way-i-have-space">I have space</a>
+      </article>
+      <article class="pr-side">
+        <h2>You have stuff. <b>We find it a home.</b></h2>
+        <p class="pr-promise">We find the warehouse that can say yes.</p>
+        <ul class="pr-three">
+          <li>We write down what we think you need. You fix it in one tap.</li>
+          <li>You see the warehouses whose space fits, with the reasons.</li>
+          <li>Your name stays yours until you say yes.</li>
+        </ul>
+        <p class="pr-cost">You pay us nothing. The warehouse pays a fee only if a contract is signed.</p>
+        <a class="way primary" href="companies.html" data-goatcounter-click="way-i-have-stuff">I have stuff</a>
+      </article>
     </div>
-    <p class="turn" id="turn" role="status" aria-live="polite"></p><p class="early-look"><span class="el-k">Coming soon</span><span class="el-t">Prism, <b>by Clairvista.</b></span></p>
-  </aside>
-  <div class="cast" aria-label="The two of them">
-    <div class="glow"></div>
-    <button class="who her" type="button" data-start="need" data-goatcounter-click="cast-her-i-need-space" title="I have stuff" aria-label="I have stuff. Make my profile."><img src="assets/cast-her.webp" alt=""><span class="ring" aria-hidden="true"></span><span class="kick">Has stuff</span><span><b>Mild Panic Hot Sauce</b><span class="st"><i id="cast-her-s">Reading his profile</i><em class="dots"><span></span><span></span><span></span></em></span></span></button>
-    <button class="who him" type="button" data-start="have" data-goatcounter-click="cast-him-i-run-warehouses" title="I have space" aria-label="I have space. Make its profile."><img src="assets/cast-him.webp" alt=""><span class="ring" aria-hidden="true"></span><span class="kick">Has space</span><span><b id="cast-him-n">Class A, Lehigh Valley</b><span class="st"><i id="cast-him-s">Online</i><em class="dots"><span></span><span></span><span></span></em></span></span></button>
-  </div>
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="pr-how wrap" aria-labelledby="pr-how-h">
+    <h2 id="pr-how-h" class="pr-h2">How it <b>works</b></h2>
+    <ol class="tcards">
+      <li class="tcard"><figure class="tpic"><img src="assets/his/4-clear-height.webp" alt="A warehouse manager on a rolling ladder, measuring the clear height for a profile" style="object-position:50% 30%"></figure><span class="sn">Step 1</span><h3>Your profile</h3><p>We write it with you. If you have stuff: your date, place, space and budget. If you have space: your building's six facts.</p></li>
+      <li class="tcard"><figure class="tpic"><img src="assets/diner-night.webp" alt="Two people at opposite ends of a diner counter, each on a phone; only the cook notices" style="object-position:50% 40%"></figure><span class="sn">Step 2</span><h3>The match</h3><p>If you have stuff, we find the warehouse that can say yes. If you have space, we spot who will need it.</p></li>
+      <li class="tcard"><figure class="tpic"><img src="assets/diner-cook.webp" alt="Both phones down, the two of them smile at each other while the cook pours their coffee" style="object-position:60% 40%"></figure><span class="sn">Step 3</span><h3>The introduction</h3><p>We introduce you and set up the walkthrough.</p></li>
+    </ol>
+  </section>
+
+  <!-- 4. The close -->
+  <section class="pr-close wrap" aria-labelledby="pr-close-h">
+    <div class="pr-panel">
+      <h2 id="pr-close-h">Be first when it <b>opens.</b></h2>
+      <form class="pr-form" novalidate>
+        <div class="pr-form-row">
+          <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" inputmode="email">
+          <button class="way primary" type="submit" data-goatcounter-click="home-early-list-send">Join the early list</button>
+        </div>
+        <p class="pr-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="pr-talk">Prefer to talk? <button type="button" data-leaflet data-goatcounter-click="open-easy-call-home">Let&#39;s chat <i>&rarr;</i></button></p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -454,349 +177,33 @@ button{font:inherit;color:inherit}
   <div class="f-base"><span>&copy; 2026 Clairvista Partners &middot; Needham, Massachusetts</span><span>Prism is coming soon. An early look, and it will change as we build it.</span></div>
 </footer>
 
-<script>
-const MAIL='prism@clairvistapartners.com';
-// Where the visitor came from (?from=...) is saved with each message (capture.js); it never goes in the visitor's own subject line.
-const subj=s=>s;
-const mailto=(s,body)=>`mailto:${MAIL}?subject=${encodeURIComponent(subj(s))}`+(body?`&body=${encodeURIComponent(body)}`:'');
-document.querySelectorAll('[data-subject]').forEach(a=>a.href=mailto(a.dataset.subject));
-const count=(path,title)=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true});if(window.cvpStep&&/^(quiz-|profile-sent-|pass-)/.test(path))cvpStep(path)};
-const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MARK=['var(--blue)','var(--blue)','var(--blue)','var(--blue)'];
-const rowsHTML=rows=>rows.map((r,i)=>`<li><i style="background:${MARK[i%4]}"></i><span>${r[0]}</span><em>${esc(r[1])}</em></li>`).join('');
-const HEART='<svg viewBox="0 0 16 16"><path d="M8 14s-5.5-3.4-5.5-7.4A3 3 0 0 1 8 4.7a3 3 0 0 1 5.5 1.9C13.5 10.6 8 14 8 14z" fill="none" stroke="#0A0B10" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-
-// The warehouses she looks at, one market at a time. Lehigh Valley's rows are Mel's (30 October).
-// His photos show what shippers ask about, posed for the app; in each market he dresses for the place.
-// Space, Time and Cost are Mel's Lehigh Valley lines, used for all three markets (Mel, 30 October: "just use the same cost range").
-const AVAIL="Empty since Friday. Confirmed Monday.",SPACE="100-500,000 square feet Modern Class A Distribution Center",TIME="1 month to 10 years",COST="$10-30 per square foot per year";
-const MARKETS=[
-  {name:"Class A, Lehigh Valley",building:["assets/lehigh-dc.webp","A modern distribution center in the Lehigh Valley, drawn in ink"],
-    his:[["assets/his/1-dock-doors.webp","The warehouse manager flexing in front of a long row of dock doors","Dock doors. Lots of them."],
-      ["assets/his/2-truck-court.webp","He leans on a semi in sunglasses in the truck court","A truck court with space to turn."],
-      ["assets/his/3-pallet-fish.webp","He holds up a pallet like a prize fish","Catch of the day: one pallet."],
-      ["assets/his/4-clear-height.webp","He points up from the top of a tall ladder, a tape measure dangling to the floor","Tall ceilings. He's tall too."],
-      ["assets/his/5-lights.webp","Arms wide under the bright warehouse lights","Bright lights. Sprinklers overhead."],
-      ["assets/his/6-office.webp","A mirror selfie in the office, a tie over his safety vest","There's an office. He dressed up."],
-      ["assets/his/7-highway.webp","On the roof at sunset, pointing at the highway interchange","Close to the highway. Golden hour."],
-      ["assets/his/8-security.webp","Kneeling at the security gate with the guard dog","Gated. Guarded. Good boy."]],
-    turns:[[0,2,1],[3,5,7],[2,6,4]],
-    rows:[["Space",SPACE],["Time",TIME],["Availability",AVAIL],["Cost",COST]],
-    prompts:[["My ideal first date","Admire a warehouse in person together."],["I'm looking for","Something serious. Or a fling. 1 month to 10 years."],
-      ["Two truths and a lie",["I have space to grow.","I'm in the Lehigh Valley.","I'm never lonely."]],["My love language","Long-term commitments."],["Green flag","You know your pallet count."]],
-    comment:"Thursday? I'll bring the hot sauce.",match:"He liked you back in <b>0.4 seconds</b>.",handoff:"He saw it in 0.4 seconds.",
-    chat:["Thursday works. I'll have a dock door open for you.","I need space by December 1.","Then let's not waste a minute."],book:"Walkthrough booked for Thursday."},
-  {name:"Class A, Greater Dallas",building:["assets/dallas/0-building.webp","A modern distribution center outside Dallas under a huge sky, drawn in ink"],
-    his:[["assets/dallas/1-cowboy.webp","In a cowboy hat, one boot on the truck court fence","A truck court as big as Texas."],
-      ["assets/dallas/2-brisket.webp","Holding up a smoked brisket beside the dock doors","Brisket Fridays. Dock doors daily."],
-      ["assets/dallas/3-rodeo.webp","Waving his hat from a forklift like a bull rider","Rides forklifts. Not bulls."]],
-    turns:[[0,1,2]],
-    rows:[["Space",SPACE],["Time",TIME],["Availability",AVAIL],["Cost",COST]],
-    prompts:[["My ideal first date","Brisket, then a walkthrough."],["I'm looking for","A long-term partner off I-35."],
-      ["Two truths and a lie",["Everything's bigger here.","I'm close to the highway.","I've never owned a cowboy hat."]],["Green flag","You say y'all."]],
-    comment:"Save me a seat by the smoker.",match:"He liked you back <b>before you finished typing</b>.",handoff:"He saw it before she finished typing.",
-    chat:["Already saved. Brisket's on at six.","Can you hold space for the holiday rush?","Everything's bigger here. Including my yes."],book:"Walkthrough booked for Friday, after the brisket."},
-  {name:"Class A, Phoenix",building:["assets/phoenix/0-building.webp","A modern distribution center among saguaros outside Phoenix, drawn in ink"],
-    his:[["assets/phoenix/1-summit.webp","On a desert summit in a sun hat, fist raised, the distribution center below","Views of the valley. And the dock doors."],
-      ["assets/phoenix/2-golf.webp","Mid golf swing on a desert course in front of the building","Plays golf. Loads trucks."],
-      ["assets/phoenix/3-shade.webp","Lounging with an iced drink in the shade of the dock canopy","Dry heat. Dry storage."]],
-    turns:[[0,1,2]],
-    rows:[["Space",SPACE],["Time",TIME],["Availability",AVAIL],["Cost",COST]],
-    prompts:[["My ideal first date","A sunrise walkthrough, before the heat."],["I'm looking for","Something that lasts longer than monsoon season."],
-      ["Two truths and a lie",["It's a dry heat.","I see the sun most days.","I don't own a sun hat."]],["Green flag","You hydrate."]],
-    comment:"Sunrise works. I'll bring the water.",match:"He liked you back. <b>He was already up for sunrise.</b>",handoff:"He was already up for sunrise.",
-    chat:["I'll bring the shade.","Can you take our overflow by spring?","Dry heat. Dry storage. Open doors."],book:"Walkthrough booked for 6am, before the heat."}
-];
-let market=0,turn=[0,0,0];
-// this turn's profile: the building and three of his photos, a different three each time a market comes around
-function warehouse(m){
-  const M=MARKETS[m],pick=M.turns[turn[m]%M.turns.length];
-  return {who:"What she sees",name:M.name,photos:[[...M.building,"Active now"],...pick.map(i=>M.his[i])],rows:M.rows,prompts:M.prompts,comment:M.comment,match:M.match,him:M.his[pick[0]][0],handoff:M.handoff,chat:M.chat,book:M.book};
-}
-const cards={
-  have:warehouse(0),
-  need:{who:"What he sees",name:"Mild Panic Hot Sauce",
-    photos:[["assets/card-company.webp","The head of operations at a hot sauce company, holding up a bottle","Active now"]],
-    rows:[["Space","dry, ships to the chain's warehouses"],["Time","by December 1"],["Stays","for years, if it fits"],["Brings","steady cases, every week"]],
-    prompts:[["My ideal first date","You, by December 1."],["I'm looking for","Someone who can handle the heat."],
-      ["Two truths and a lie",["We just landed a grocery chain.","We're out of space.","We're calm about it."]],["Green flag","You pick up the phone."]],
-    match:"She liked you back. <b>She needs it by December 1.</b>"}
-};
-const example=$('example'),side_=$('side'),view=$('appview');
-let shown='have',ph=0;
-
-function photo(i){
-  const d=cards[shown];ph=(i+d.photos.length)%d.photos.length;const p=d.photos[ph];
-  $('g-img').src=p[0];$('g-img').alt=p[1];
-  $('g-line').innerHTML=(ph===0?'<i></i>':'')+esc(p[2]);
-  $('g-pager').innerHTML=d.photos.map((_,k)=>`<i class="${k===ph?'on':''}"></i>`).join('');
-}
-function showSide(w,instant){
-  if(side_.classList.contains('asking'))return;
-  shown=w;const d=cards[w];example.classList.remove('said');
-  const fill=()=>{$('c-who').textContent=d.who;document.querySelectorAll('.eye').forEach(b=>{const on=b.dataset.side===w;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('c-name').textContent=d.name;photo(0);$('c-rows').innerHTML=rowsHTML(d.rows);
-    $('c-prompts').innerHTML=d.prompts.map((p,k)=>`<div class="prompt" data-k="${k}"><span>${p[0]}</span>${Array.isArray(p[1])?p[1].map(x=>`<em>${esc(x)}</em>`).join(''):`<b>${esc(p[1])}</b>`}<button class="heart" type="button" aria-label="Like this" data-goatcounter-click="prompt-like">${HEART}</button></div>`).join('');
-    view.scrollTop=0};
-  if(instant){fill();return}
-  example.classList.add('away');
-  setTimeout(()=>{fill();example.classList.remove('away')},230);
-}
-showSide('have',true);
-// preload the photos of the market on screen now, and the next market's as each one starts (Mel, 31 Oct: lighter on phones)
-const preload=m=>{const M=MARKETS[m];[M.building,...M.his].forEach(p=>{const i=new Image();i.src=p[0]})};
-preload(0);
-
-// The screen's contents are laid out for a phone about 640px tall; they scale with the phone.
-const fitScreen=()=>{const h=document.querySelector('.device').getBoundingClientRect().height,z=Math.max(.78,Math.min(1.18,h/640)).toFixed(3);view.style.zoom=z;view.style.setProperty('--z',z)};
-fitScreen();addEventListener('resize',fitScreen);
-
-// Liking a prompt, the sheet, and the match
-function openSheet(k){
-  const p=cards[shown].prompts[k];
-  $('s-q').textContent=p[0];$('s-a').textContent=Array.isArray(p[1])?p[1].join(' '):p[1];$('s-in').value='';
-  $('dim').classList.add('open');$('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');$('sheet').inert=false;
-}
-function closeSheet(){$('dim').classList.remove('open');$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');$('sheet').inert=true}
-function showMatch(){
-  const d=cards[shown];
-  $('mt-a').src=shown==='have'?'assets/card-company.webp':d.photos[0][0];
-  $('mt-b').src=shown==='have'?d.him:'assets/card-company.webp';
-  $('mt-line').innerHTML=d.match;
-  $('match').classList.add('open');$('match').inert=false;
-}
-function closeMatch(){$('match').classList.remove('open');$('match').inert=true}
-$('c-prompts').addEventListener('click',e=>{const h=e.target.closest('.heart');if(!h)return;h.classList.add('on');openSheet(+h.parentNode.dataset.k)});
-$('dim').addEventListener('click',closeSheet);
-$('s-send').addEventListener('click',()=>{closeSheet();setTimeout(showMatch,500)});
-document.querySelector('.zone.r').addEventListener('click',()=>photo(ph+1));
-document.querySelector('.zone.l').addEventListener('click',()=>photo(ph-1));
-example.querySelector('.pass').addEventListener('click',()=>{if(shown==='have'){market=(market+1)%MARKETS.length;cards.have=warehouse(market);$('cast-him-n').textContent=cards.have.name;preload((market+1)%MARKETS.length);count('pass-next-warehouse')}showSide('have')});
-document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',()=>showSide(b.dataset.side)));
-// swipe the photos, and arrow keys when the phone has focus
-(()=>{const g=$('gallery');let x0=null,swiped=false;
-  g.addEventListener('pointerdown',e=>{x0=e.clientX});
-  g.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>28){if(e.isTrusted)her.stop();swiped=true;photo(ph+(dx<0?1:-1));setTimeout(()=>swiped=false,0)}});
-  g.addEventListener('click',e=>{if(swiped){e.stopPropagation();e.preventDefault()}},true);
-  example.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){photo(ph+1);e.preventDefault()}else if(e.key==='ArrowLeft'){photo(ph-1);e.preventDefault()}});
-})();
-example.querySelector('.hello').addEventListener('click',()=>example.classList.add('said'));
-
-// His phone: the notification, the chat, and the turn of the phone between them
-const device=document.querySelector('.device');
-function flip(swap){return new Promise(r=>{device.style.transform='perspective(1600px) rotateY(86deg) scale(.97)';setTimeout(()=>{swap();device.style.transform='';setTimeout(r,320)},300)})}
-function clock(t){$('clock').textContent=t}
-function notify(t){$('nt-text').textContent=t;$('notif').classList.add('open')}
-function unnotify(){$('notif').classList.remove('open')}
-function openChat(){$('msgs').innerHTML='';$('chat').classList.add('open');$('chat').inert=false}
-function closeChat(){$('chat').classList.remove('open');$('chat').inert=true}
-function bubble(cls,html){const m=document.createElement('div');m.className=cls;m.innerHTML=html;const box=$('msgs');box.appendChild(m);while(box.scrollHeight>box.clientHeight&&box.children.length>1)box.removeChild(box.firstChild);return m}
-$('c-back').addEventListener('click',()=>{closeChat();unnotify();clock('9:41');scene('her');showSide('have',true)});
-$('notif').addEventListener('click',()=>{unnotify();openChat()});
-
-// The two of them follow the phone: her turn, his turn, talking, the match.
-const CAST={her:['Reading his profile','Online','',''],his:['Sent him a comment','Liked by Mild Panic','','liked'],talk:['Typing','Typing','typing','typing'],match:['Walkthrough booked','Walkthrough booked','booked','booked']};
-function scene(n){$('hero').dataset.scene=n;const c=CAST[n];if(c){$('cast-her-s').textContent=c[0];$('cast-him-s').textContent=c[1];const H=document.querySelector('.cast .her'),M=document.querySelector('.cast .him');H.className='who her '+c[2];M.className='who him '+c[3]}}
-
-// Each line lands on the person it is about: her line on her card, his on his.
-// "They're talking" and the match show in the cards' own state (scene). "Your turn" sits under the phone.
-let lastSaid='';
-function say(t){if(t===lastSaid)return;lastSaid=t;
-  const m=t.match(/^<b>(.*?)<\/b>\s*(.*)$/s);const who=m?m[1].replace(/\.$/,''):'';const rest=m?m[2]:t;
-  const turn=$('turn');
-  if(/^Her/.test(who)){$('cast-her-s').innerHTML=rest}
-  else if(/^His/.test(who)){$('cast-him-s').innerHTML=rest}
-  else if(/^Your turn/.test(who)){turn.innerHTML=`Your turn<b>${rest}</b>`;turn.classList.add('on');return}
-  turn.classList.remove('on')}
-
-// ===== Her session: someone really interested, taking her time, one market after another (about half a minute each).
-// It plays on its own while the phone can be seen (Mel, 31 Oct: phones "the same as desktop"): it starts the first time the
-// phone is at least 40% on screen, waits while it is off screen or the tab is in the background, and a tap, a photo swipe
-// or a key on the phone hands it to the visitor. Scrolling past it never does.
-const her=(()=>{
-  const scr=$('screen'),fg=$('finger'),hero=$('hero');let live=true,run=0,first=true,seen=false,visible=false;
-  const sleep=ms=>new Promise((r,j)=>{const id=run;let left=ms,t=performance.now();
-    const tick=()=>{if(id!==run||!live)return j('stop');const n=performance.now();if(visible&&!document.hidden)left-=n-t;t=n;left<=0?r():setTimeout(tick,Math.min(left,250))};
-    setTimeout(tick,Math.min(ms,250))});
-  const at=(el,fx=.5,fy=.5)=>{const s=scr.getBoundingClientRect(),b=el.getBoundingClientRect();return[b.left-s.left+b.width*fx,b.top-s.top+b.height*fy]};
-  const place=(x,y)=>{fg.style.left=x+'px';fg.style.top=y+'px'};
-  async function tap(el,fx,fy,act){const[x,y]=at(el,fx,fy);place(x,y);fg.classList.add('on');await sleep(320);fg.classList.add('press');act&&act();await sleep(160);fg.classList.remove('press');await sleep(200);fg.classList.remove('on')}
-  async function drag(to,ms){
-    const s=scr.getBoundingClientRect(),x=s.width*.62,from=view.scrollTop,y0=s.height*.72,y1=s.height*.3;
-    place(x,y0);fg.classList.add('on');fg.classList.add('press');await sleep(160);
-    const t0=performance.now();
-    await new Promise((r,j)=>{const id=run;const step=t=>{if(id!==run||!live)return j('stop');const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-      view.scrollTop=from+(to-from)*e;place(x,y0+(y1-y0)*e);k<1?setTimeout(()=>step(performance.now()),16):r()};step(performance.now())});
-    fg.classList.remove('press');await sleep(160);fg.classList.remove('on');
-  }
-  const zoneR=()=>document.querySelector('.zone.r');
-  const top=el=>el.offsetTop-54;
-  async function session(){
-    closeSheet();closeMatch();closeChat();unnotify();clock('9:41');
-    cards.have=warehouse(market);showSide('have',first);first=false;preload((market+1)%MARKETS.length);
-    const W=cards.have;$('cast-him-n').textContent=W.name;
-    // her phone: his photos, his details, his first-date answer
-    scene('her');say(`<b>Her phone.</b> She's browsing ${W.name}.`);
-    await sleep(2400);
-    for(const ms of [2600,2600,3000]){await tap(zoneR(),.62,.45,()=>photo(ph+1));await sleep(ms)}
-    say(`<b>Her phone.</b> She's read his whole profile. Twice.`);
-    await drag(top($('c-rows')),1300);await sleep(2600);
-    const p0=document.querySelector('.prompt[data-k="0"]');
-    await drag(top(p0)-40,1100);await sleep(1900);
-    const h=p0.querySelector('.heart');
-    await tap(h,.5,.5,()=>{h.classList.add('on','pop');setTimeout(()=>h.classList.remove('pop'),180)});
-    say(`<b>Her phone.</b> She liked his first-date answer.`);
-    await sleep(400);openSheet(0);await sleep(800);
-    for(const ch of W.comment){$('s-in').value+=ch;await sleep(ch===' '?100:62)}
-    await sleep(650);
-    await tap($('s-send'),.5,.5,closeSheet);await sleep(700);
-    // the phone turns: now it is his
-    await flip(()=>{clock('9:42');showSide('need',true);view.scrollTop=0});
-    scene('his');say(`<b>His phone.</b> ${W.handoff}`);
-    await sleep(500);notify('Mild Panic Hot Sauce liked your first-date answer.');await sleep(2300);
-    await tap($('notif'),.5,.5,()=>{unnotify();openChat()});await sleep(500);
-    bubble('liked',`Liked your answer: <b>${esc(W.prompts[0][1])}</b>`);
-    bubble('msg them',esc(W.comment));await sleep(1500);
-    scene('talk');say(`<b>They're talking.</b>`);
-    // the back and forth
-    for(const [who,line] of [['me',W.chat[0]],['them',W.chat[1]],['me',W.chat[2]]]){
-      const d=bubble(`msg ${who} dots`,'<i></i><i></i><i></i>');await sleep(1300);d.remove();
-      bubble(`msg ${who}`,esc(line));await sleep(1700);
-    }
-    // the match: Prism books the walkthrough, and they look up from their phones
-    await sleep(400);bubble('msg book',`<i>PRISM</i>${esc(W.book)}`);
-    scene('match');say(`<b>It's a match.</b> ${esc(W.book)}`);await sleep(6200);
-    // back to her phone, and the next market
-    await flip(()=>{closeChat();unnotify();clock('9:41');scene('her')});
-    turn[market]++;market=(market+1)%MARKETS.length;
-  }
-  async function loop(){while(live){try{await session()}catch(e){return}}}
-  function stop(){if(!live)return;live=false;run++;scr.classList.remove('live');hero.classList.add('paused');fg.classList.remove('on','press');device.style.transform='';say(`<b>Your turn.</b> Tap through his photos, or pass to the next warehouse.`)}
-  // Mel, 30 Oct: a click anywhere outside the phone, and the story picks up again five seconds later (never while a profile is being made)
-  function resume(){if(live||side_.classList.contains('asking'))return;live=true;run++;scr.classList.add('live');hero.classList.remove('paused');$('turn').classList.remove('on');lastSaid='';loop()}
-  let resumeT=null;const dev=document.querySelector('.device');
-  // only a real click or tap counts, so a finger scrolling the page never stops or restarts anything
-  document.addEventListener('click',e=>{if(!e.isTrusted)return;clearTimeout(resumeT);if(dev.contains(e.target)||live)return;resumeT=setTimeout(resume,5000)},true);
-  ['click','keydown'].forEach(ev=>scr.addEventListener(ev,e=>{if(e.isTrusted)stop()},true));
-  const begin=()=>{if(seen||!live)return;seen=true;loop()};
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)say(`<b>Your turn.</b> Tap through his photos, or pass to the next warehouse.`);
-  else{
-    scr.classList.add('live');
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>{const e=es[es.length-1];visible=e.intersectionRatio>=.4;hero.classList.toggle('offscreen',!visible);if(visible)begin()},{threshold:[0,.4,.7]}).observe(dev);
-    else{visible=true;begin()}
-  }
-  return {stop,resume};
-})();
-
-// The visitor's own profile, one question at a time
-const SIDES={
-  have:{kind:"Your warehouse",subject:"Prism profile, I have space",head:"PRISM PROFILE: I RUN WAREHOUSES",
-    title:a=>a.kind?`${a.kind==='A bit of everything'?'Mixed':a.kind} warehouse${a.where?' in '+a.where:''}`:"Your warehouse's profile",
-    steps:[
-      {k:'kind',row:'Space',q:"What's your type?",sub:"The kind of space you have.",opts:['Dry','Cold','Frozen','A bit of everything']},
-      {k:'where',row:'Place',q:"Where are you based?",sub:"A city or a region is plenty.",input:'City or region'},
-      {k:'when',row:'Free',q:"When are you free?",opts:['Right now','Next month','In a few months']},
-      {k:'size',row:'Open',q:"How much of you is available?",sub:"Roughly is fine.",opts:['A few racks','A whole wing','The whole building']},
-      {k:'seek',row:'Seeking',q:"What are you looking for?",opts:['Something long term','A seasonal thing','Open to anything']},
-      {k:'who',q:"Last one. Who's asking?",sub:"So the right person gets the hello."}
-    ]},
-  need:{kind:"Your company",subject:"Prism profile, I have stuff",head:"PRISM PROFILE: I NEED SPACE",
-    title:a=>a.kind?`Needs ${a.kind==='Not sure yet'?'':a.kind.toLowerCase()+' '}space${a.where?' in '+a.where:''}`:"Your company's profile",
-    steps:[
-      {k:'kind',row:'Space',q:"What's your type?",sub:"The kind of space you need.",opts:['Dry','Cold','Frozen','Not sure yet']},
-      {k:'where',row:'Place',q:"Where do you need to be?",sub:"A city or a region is plenty.",input:'City or region'},
-      {k:'when',row:'Time',q:"How soon?",opts:['This month','In the next three months','Later this year','Just looking']},
-      {k:'size',row:'Size',q:"How much space?",sub:"Roughly is fine.",opts:['A few pallets','A whole wing','A whole building']},
-      {k:'seek',row:'Seeking',q:"What are you looking for?",opts:['Something long term','A seasonal thing','Open to anything']},
-      {k:'who',q:"Last one. Who's asking?",sub:"So the right person gets the hello."}
-    ]}
-};
-const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
-let side='have',step=0,ans={};
-const tag2=()=>side==='have'?'warehouse':'company';
-
-function start(s){
-  her.stop();closeSheet();closeMatch();closeChat();unnotify();clock('9:41');if(shown!=='have')showSide('have',true);say(`<b>Your turn.</b> A few questions first.`);
-  side=s;step=0;ans={};
-  side_.classList.add('asking');
-  $('c-who').textContent='Your profile';
-  render();
-  count('quiz-'+tag2()+'-start');
-  if(matchMedia('(max-width:960px)').matches||side_.getBoundingClientRect().top<0)side_.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-}
-const q0=new URLSearchParams(location.search).get('start');if(q0==='have'||q0==='need')setTimeout(()=>start(q0),300);
-document.querySelectorAll('[data-start]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();start(el.dataset.start||shown)}));
-
-function render(){
-  const S=SIDES[side],n=S.steps.length,done=step>=n;
-  $('q-prog').style.width=(Math.min(step,n)/n*100)+'%';
-  $('q-count').textContent=done?'DONE':`${step+1} OF ${n}`;
-  $('m-kind').textContent=S.kind;
-  $('m-title').textContent=done&&ans.company?ans.company:S.title(ans);
-  const rows=S.steps.filter(x=>x.row&&ans[x.k]).map(x=>[x.row,x.k==='where'?ans[x.k]:low(ans[x.k])]);
-  if(done&&ans.name)rows.push(['Ask for',ans.name]);
-  $('m-rows').innerHTML=rowsHTML(rows);
-  const ask=$('ask');
-  if(done){
-    ask.innerHTML=`<p class="who2">Prism · opens soon</p><h4 tabindex="-1">You're early. Good.</h4><p class="sub">Prism isn't matching yet. We are, in real life. Say hello and we start looking now. Your profile goes in first when Prism opens.</p>
-      <div class="done"><div class="acts2"><button class="btn quiet" type="button" id="q-redo">Start over</button><button class="btn" type="button" id="q-send">Say hello</button></div></div>`;
-    $('q-redo').onclick=()=>start(side);
-    $('q-send').onclick=send;
-  }else{
-    const x=S.steps[step];
-    let h=`<p class="who2">Prism asks</p><h4 tabindex="-1">${x.q}</h4>${x.sub?`<p class="sub">${x.sub}</p>`:''}`;
-    if(x.opts)h+=`<div class="answers">${x.opts.map(o=>`<button class="chip" type="button" aria-pressed="${ans[x.k]===o}">${o}</button>`).join('')}</div>`;
-    else if(x.input)h+=`<form class="answers typed" novalidate><input name="v" aria-label="${x.q}" placeholder="${x.input}" autocomplete="address-level2" value="${esc(ans[x.k]||'')}"><button class="btn" type="submit">Next</button></form>`;
-    else h+=`<form class="answers typed" novalidate><input name="name" aria-label="Your name" placeholder="Your name" autocomplete="name" value="${esc(ans.name||'')}"><input name="company" aria-label="Company" placeholder="Company" autocomplete="organization" value="${esc(ans.company||'')}"><input name="email" type="email" aria-label="Email" placeholder="Email" autocomplete="email" inputmode="email" value="${esc(ans.email||'')}"><input name="phone" type="tel" data-opt aria-label="Phone, optional" placeholder="Phone (optional)" autocomplete="tel" inputmode="tel" value="${esc(ans.phone||'')}"><button class="btn" type="submit">Finish my profile</button></form>`;
-    ask.innerHTML=h;
-    ask.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ans[x.k]=c.textContent;if(window.cvpAnswer)cvpAnswer(tag2()+'-'+x.k,c.textContent);next()});
-    const f=ask.querySelector('form');
-    if(f)f.onsubmit=e=>{
-      e.preventDefault();let ok=true;
-      f.querySelectorAll('.err').forEach(n=>n.remove());
-      // Mel, 30 Oct: email is required, phone is optional
-      f.querySelectorAll('input').forEach(i=>{const v=i.value.trim();
-        const msg=!v?(i.hasAttribute('data-opt')?'':'We need this one.'):i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"That email doesn't look right.":'';
-        i.classList.toggle('bad',!!msg);
-        if(msg){ok=false;i.insertAdjacentHTML('afterend',`<span class="err">${msg}</span>`)}});
-      if(!ok){if(!x.input)view.scrollTop=view.scrollHeight;f.querySelector('input.bad').focus({preventScroll:!x.input});return}
-      if(x.input)ans[x.k]=f.v.value.trim();else{ans.name=f.name.value.trim();ans.company=f.company.value.trim();ans.email=f.email.value.trim();ans.phone=f.phone.value.trim()}
-      next();
-    };
-  }
-  ask.querySelector('h4').focus({preventScroll:true});
-  view.scrollTop=0;
-  // the last question has four fields; scroll the phone's screen to the end so the button shows
-  if(!done&&!S.steps[step].opts&&!S.steps[step].input)view.scrollTop=view.scrollHeight;
-}
-function next(){step++;count(`quiz-${tag2()}-${step>=SIDES[side].steps.length?'done':'step-'+(step+1)}`);render()}
-$('q-back').onclick=()=>{if(step===0){side_.classList.remove('asking');$('c-who').textContent=cards[shown].who;return}step--;render()};
-
-// The email the visitor sends, with their profile written out
-function profileEmail(){
-  const S=SIDES[side];
-  const rows=S.steps.filter(x=>x.row).map(x=>[x.row,x.k==='where'?ans[x.k]:low(ans[x.k])]).concat([['Name',ans.name],['Company',ans.company],['Email',ans.email]]).concat(ans.phone?[['Phone',ans.phone]]:[]);
-  const w=Math.max(...rows.map(r=>r[0].length))+2;
-  const body=`Hello,\n\nHere is my profile. Start looking, and keep it for when Prism opens.\n\n${S.head}\n${'-'.repeat(S.head.length)}\n`+rows.map(([l,v])=>`${(l+':').padEnd(w)}${v}`).join('\n');
-  return mailto('Early profile: '+S.subject,body);
-}
-// Mel, 31 Oct: the site's own Say hello does the sending; the visitor's email app is an optional copy
-function send(){
-  const S=SIDES[side],url=profileEmail(),box=$('ask').querySelector('.done'),b=$('q-send');
-  count('profile-sent-'+tag2(),S.subject);
-  if(b)b.disabled=true;
-  (window.cvpSend?cvpSend(url):Promise.resolve(false)).then(ok=>{
-    box.innerHTML=ok?`<p class="reply" style="display:block" role="status"><b>Prism</b>Got it. A real person reads it. You're first in line when Prism opens.</p>
-      <p class="fine"><a href="${url}" data-goatcounter-click="profile-copy-email">Also send from my email</a></p>`
-      :`<p class="reply" style="display:block" role="status"><b>Prism</b>That did not go through.</p>
-      <p class="fine"><a href="${url}">Send it from your email</a>, or write to ${MAIL}.</p>`;
-  });
-}
-</script>
-<script src="cast.js"></script>
-<script src="pair.js"></script>
-<script src="life.js"></script>
-<script src="foot.js"></script>
 <script src="slow.js"></script>
+<script>
+// The early list. The top button brings the form into view. The form saves the address with the site's own Send
+// (capture.js), the same way the early list on the other pages does; no email app opens.
+(function(){
+  var join = document.getElementById('pr-join'), panel = document.querySelector('.pr-panel'), f = document.querySelector('.pr-form');
+  var em = f.querySelector('input'), go = f.querySelector('button'), msg = f.querySelector('.pr-msg');
+  join.addEventListener('click', function(){
+    var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    panel.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+    em.focus({preventScroll: true});
+  });
+  var MAIL = 'prism@clairvistapartners.com';
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.textContent = 'Add an email address so we can tell you the day it opens.'; em.focus(); return }
+    var body = 'Hello,\n\nPut me on the early list for Prism.\n\n' + v + '\nHome page\n';
+    var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Early list: Home page') + '&body=' + encodeURIComponent(body);
+    go.disabled = true;
+    (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function(ok){
+      if(!ok){ go.disabled = false; msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return }
+      f.classList.add('done'); em.disabled = true;
+      msg.innerHTML = '<b>You’re on the list.</b> We’ll tell you the day Prism opens.';
+    });
+  });
+})();
+</script>
 </body>
 </html>
