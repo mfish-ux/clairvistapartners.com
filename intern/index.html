@@ -180,8 +180,6 @@
 
     <div class="q">
       <span class="lab">Show us more</span><span class="hint">All optional. Add whatever is easy from your phone.</span>
-      <label class="sub-l" for="li">LinkedIn</label>
-      <div class="pre"><span>linkedin.com/in/</span><input id="li" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-name"></div>
       <label class="sub-l" for="link">Something you made</label>
       <input id="link" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project">
       <div class="cv" id="cvbox" hidden>
@@ -268,11 +266,6 @@
   });
 
   var $ = function (id) { return document.getElementById(id).value.trim(); };
-  // LinkedIn: they may type a handle or paste the whole address; either way we keep one clean address
-  function liUrl() {
-    var v = $('li').replace(/^https?:\/\//i, '').replace(/^(www\.)?linkedin\.com\/(in\/)?/i, '').replace(/[/?#].*$/, '');
-    return v ? 'https://www.linkedin.com/in/' + v : '';
-  }
   // the resume: stored on our own server (FILES), and only the link travels with the application
   var FILES = window.CVP_FILES || '', cvUrl = '', cvFile = null;
   if (FILES) document.getElementById('cvbox').hidden = false;
@@ -313,7 +306,7 @@
       'Name: ' + $('name'), 'Email: ' + $('email'), 'School: ' + $('school'), 'Field: ' + pick.field,
       'Year: ' + pick.year, 'Graduates: ' + document.getElementById('gmonth').value + ' ' + gy.value,
       'Works: ' + pick.where, 'Hours a week: ' + hrs.value, 'Can start: ' + pick.start,
-      liUrl() ? 'LinkedIn: ' + liUrl() : '', $('link') ? 'Link: ' + $('link') : '', cvUrl ? 'Resume: ' + cvUrl : '', '',
+      $('link') ? 'Link: ' + $('link') : '', cvUrl ? 'Resume: ' + cvUrl : '', '',
       'An idea people called dumb or impossible:', $('idea'), '', 'Why they were wrong:', $('why')
     ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i > 0); }).join(NL);
     var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Internship: ' + pick.field + ', ' + $('school')) + '&body=' + encodeURIComponent(body);
