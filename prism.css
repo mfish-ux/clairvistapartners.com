@@ -44,7 +44,7 @@ main.prism{--pr-h1:clamp(32px,3.5vw,54px);display:block}
 @keyframes prReach{from{opacity:0;transform:scale(.12)}}
 @keyframes prDot{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pr-reach,.pr-cust circle{animation:none}}
-/* Satellite view of the card's map (11 December 2026): the same roads, shapes, dots and labels over a generated picture of the ground. */
+/* Satellite view of the card's map (11 December 2026): the same highways, shapes, dots and labels over aerial photography of the same ground. */
 .pr-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pr-sat{pointer-events:auto;cursor:pointer;user-select:none;position:absolute;z-index:1;left:10px;top:10px;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border:1.5px solid #B8BCC6;border-radius:var(--r-pill);background:#fff;color:var(--obsidian);font:600 13px/1 Outfit,system-ui,sans-serif;box-shadow:0 1px 2px rgba(10,11,16,.14)}
 .pr-sat:before{content:"";width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,#7C8C56 0 52%,#2F4A33 52%)}
@@ -53,13 +53,11 @@ main.prism{--pr-h1:clamp(32px,3.5vw,54px);display:block}
 .pr-sat:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .pr-sat[aria-pressed="true"]{background:var(--obsidian);border-color:#fff;color:#fff}
 .pr-sat-img{opacity:0;transition:opacity .35s ease}
-.pr-map.is-sat{background:#2E3D2B}
-.pr-map.is-sat .pr-bg{fill:#2E3D2B}
+.pr-map.is-sat{background:#2B3328}
+.pr-map.is-sat .pr-bg{fill:#2B3328}
 .pr-map.is-sat .pr-sat-img{opacity:1}
-.pr-map.is-sat .pr-rd{stroke:#EFE9D8;stroke-opacity:.5;stroke-width:2.5}
-.pr-map.is-sat .pr-hw{stroke-opacity:.8;stroke-width:3.5}
-.pr-map.is-sat .pr-reach-a{fill:#8FB0FF;fill-opacity:.26;stroke:#B4CAFF}
-.pr-map.is-sat .pr-reach-b{fill:#8FB0FF;fill-opacity:.18;stroke:#B4CAFF}
+.pr-map.is-sat .pr-reach-a{fill:#8FB0FF;fill-opacity:.24;stroke:#D5E1FF}
+.pr-map.is-sat .pr-reach-b{fill:#8FB0FF;fill-opacity:.16;stroke:#D5E1FF}
 .pr-map.is-sat .pr-cust circle,.pr-map.is-sat .pr-kdot{fill:#fff;stroke:#0A0B10}
 .pr-map.is-sat .pr-kbox{fill:#8FB0FF;fill-opacity:.3;stroke:#B4CAFF}
 .pr-map.is-sat text{fill:#fff;stroke:rgba(10,11,16,.75)}
