@@ -77,11 +77,24 @@
   <footer>clairvistapartners.com</footer>
 </main>
 <script>
-  // The QR carries ?from=<event>; the greeting meets them where the handshake happened. Nothing is stored or sent.
+  // QR scans: the page reports scanned, started and applied to apply.clairvistapartners.com/seen, which counts each
+  // phone once per step and pushes the count to Mel's phone. A random id, never a name; the team's own devices skip it.
+  function seen(page, from, step) {
+    try {
+      if (navigator.webdriver || localStorage.getItem('cvp-team') === '1') return;
+      var v = localStorage.getItem('cvp-scan-id');
+      if (!v) { v = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('cvp-scan-id', v); }
+      if (/^(localhost|127\.)/.test(location.hostname)) return;
+      fetch('https://apply.clairvistapartners.com/seen', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ page: page, from: from, step: step, v: v }) });
+    } catch (e) {}
+  }
+  // The QR carries ?from=<event>; the greeting meets them where the handshake happened.
   (function () {
     var places = { globe: "Great meeting you at the Globe Summit.", manifest: "Great meeting you at Manifest.", shoptalk: "Great meeting you at Shoptalk." };
     var m = /[?&]from=([a-z0-9-]+)/i.exec(location.search);
     if (m && places[m[1].toLowerCase()]) document.getElementById("hi").textContent = places[m[1].toLowerCase()];
+    seen('mel', m ? m[1].toLowerCase() : 'none', 'scan');
   })();
 </script>
 </body>

@@ -211,6 +211,18 @@
 <script>window.CVP_PAGE = 'intern'; window.CVP_FILES = 'https://apply.clairvistapartners.com';</script>
 <script src="/capture.js"></script>
 <script>
+  // QR scans: the page reports scanned, started and applied to apply.clairvistapartners.com/seen, which counts each
+  // phone once per step and pushes the count to Mel's phone. A random id, never a name; the team's own devices skip it.
+  function seen(page, from, step) {
+    try {
+      if (navigator.webdriver || localStorage.getItem('cvp-team') === '1') return;
+      var v = localStorage.getItem('cvp-scan-id');
+      if (!v) { v = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('cvp-scan-id', v); }
+      if (/^(localhost|127\.)/.test(location.hostname)) return;
+      fetch('https://apply.clairvistapartners.com/seen', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ page: page, from: from, step: step, v: v }) });
+    } catch (e) {}
+  }
 (function () {
   var MAIL = 'mfish@clairvistapartners.com';
   var FIELDS = { engineering:'Engineering', data:'Data science', market:'Real estate, supply chain, econ', marketing:'Marketing', arts:'Philosophy, history, liberal arts' };
@@ -220,6 +232,10 @@
   var from = tag[1] && tag[1].toLowerCase(), at = tag[2] && tag[2].toLowerCase();
   var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1 };
   if (!from || !GATE[from]) { document.body.classList.add('shut'); return; }
+  var src = 'campus-' + from + (at ? '-' + at : '');
+  seen('intern', src, 'scan');
+  var started = false;
+  ['input', 'click'].forEach(function (ev) { document.getElementById('f').addEventListener(ev, function () { if (!started) { started = true; seen('intern', src, 'start'); } }); });
   if (FIELDS[from]) pick.field = FIELDS[from];
   // schools by flyer batch and by email address, so the student types their school only if neither tells us
   var SCHOOLS = { mit:'MIT', harvard:'Harvard', bu:'Boston University', northeastern:'Northeastern', neu:'Northeastern', bc:'Boston College',
@@ -315,6 +331,7 @@
       if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
       document.getElementById('copy').href = url.replace('mailto:' + MAIL, 'mailto:' + encodeURIComponent($('email')));
       notify('Internship: ' + pick.field + ', ' + $('school') + ', ' + $('name'), body, $('email'));
+      seen('intern', src, 'sent');
       document.body.classList.add('sent'); window.scrollTo(0, 0);
     });
     });
