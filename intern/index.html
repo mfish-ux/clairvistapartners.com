@@ -102,7 +102,6 @@
   <div class="intro">
     <p class="kick">Immediate need &middot; Part-time internships</p>
     <h1>No cover letter. Resume optional. <span>Two minutes.</span></h1>
-    <p class="sub" id="sub">Most of it is taps. Our defaults are already set, your school fills itself in from your school email, and it all goes straight to our founder, Mel Fish.</p>
   </div>
 
   <form id="f" novalidate>
@@ -211,7 +210,7 @@
   </div>
   <footer>clairvistapartners.com &middot; Needham, Massachusetts</footer>
 </main>
-<script>window.CVP_PAGE = 'intern';</script>
+<script>window.CVP_PAGE = 'intern'; window.CVP_FILES = 'https://apply.clairvistapartners.com';</script>
 <script src="/capture.js"></script>
 <script>
 (function () {
@@ -237,10 +236,6 @@
     var s = m && SCHOOLS[m[1].toLowerCase()];
     if (s) schoolEl.value = s; else if (!at) schoolEl.value = '';
   });
-  var sub = document.getElementById('sub');
-  if (pick.field && at && SCHOOLS[at]) sub.textContent = 'Your field and school are already filled in, and so are our defaults. Change anything that is wrong, add the rest, and it goes straight to our founder, Mel Fish.';
-  else if (at && SCHOOLS[at]) sub.textContent = 'Your school is already filled in and our defaults are set, so most of the rest is taps. It all goes straight to our founder, Mel Fish.';
-  else if (pick.field) sub.textContent = 'Your field is already picked and our defaults are set. Your school email fills in your school, and it all goes straight to our founder, Mel Fish.';
 
   // graduation years: this year and the next five, guessed from the year they tap
   var y0 = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0), gy = document.getElementById('gyear');
