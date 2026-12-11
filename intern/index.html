@@ -286,12 +286,18 @@
     'Philosophy, history, liberal arts': ['History called this crazy, and history was wrong:', 'My seminar laughed when I argued', 'Everyone thought it was impossible that', 'Before it worked, everyone called it a fad:', 'A thinker was mocked for saying', 'The idea from history I\'d have bet on when nobody else did:']
   };
   var ASKS = {
-    '': ['What does everyone on campus complain about that nobody has fixed?', 'Which idea did the group chat roast that you still think about?', 'What would you pitch on Shark Tank that they\'d pass on, and regret?', 'What do you pay for every month that should cost half as much?', 'What rule does everyone follow that nobody can explain?', 'Which business do your parents call a fad that you think is here to stay?', 'What is free right now that people would happily pay for?', 'Which industry still runs on phone calls and spreadsheets?'],
-    'Engineering': ['What app would you build if nobody could tell you no?', 'What do people still do by hand that software should do?', 'Which app would you rebuild from scratch, and what would you cut?', 'What would you ship in one weekend if finals didn\'t exist?', 'What did you build because the existing tool drove you crazy?', 'What on campus could you fix with one weekend of code?', 'What should AI finally do for you that it still can\'t?'],
-    'Data science': ['What could you predict about campus if you had the data?', 'What number does everyone quote that you think is wrong?', 'What looks random but isn\'t?', 'If you could have any one dataset, what would you do with it?', 'What would Spotify Wrapped look like for something that isn\'t music?', 'What stat would end an argument in your group chat for good?', 'What did you predict that came true?'],
-    'Real estate, supply chain, econ': ['Why does a package take five days when the thing sits 30 miles away?', 'Free shipping isn\'t free. Who is actually paying, and how would you fix it?', 'Plenty of warehouses sit partly empty for months. What would you do with that space?', 'What should the empty storefront nearest campus become?', 'Where do buyers and sellers keep missing each other?', 'What price makes no sense once you look closely?', 'What do big companies waste that a small company would pay for?'],
-    'Marketing': ['How would you make warehouses go viral on TikTok?', 'What Super Bowl ad could you make for zero dollars?', 'Which brand made something boring impossible to ignore?', 'Which brand did everyone write off that you\'d bring back?', 'Which marketing rule would you break on purpose?', 'Which campaign got you to buy something, and why did it work?', 'How would you get 1,000 people to care about something nobody talks about?'],
-    'Philosophy, history, liberal arts': ['What take got you side-eye in seminar, and were you right?', 'What do we believe today that we\'ll be embarrassed about in 20 years?', 'Which crazy idea from history turned out right?', 'What would Plato hate about your favorite app?', 'What is the best argument you ever lost?', 'What question does nobody in your major ask, but should?', 'Which idea from history explains startups better than any business book?']
+    '': ['Who was the last person to tell you "that will never work"? What was the idea?',
+      'Which idea did the group chat roast that you still think about?',
+      'Airbnb was once "strangers sleeping in your house." What sounds that crazy today?',
+      'What did a teacher, coach or parent call a waste of time?',
+      'Which famous company sounded ridiculous at first, and why did it win anyway?',
+      'What do you believe that most of your friends don\'t?',
+      'What did you start, then drop because people doubted it?',
+      'What was "impossible" ten years ago and normal now? What\'s next on that list?',
+      'Which idea in your field gets eye-rolls, and why might it be right?',
+      'What would you build if nobody were allowed to say no?',
+      'Netflix mailed DVDs and people shrugged. What are people shrugging at now?',
+      'What did you pitch, even to a friend, that got a polite "hmm"?']
   };
   var XS = {
     '': ['textbooks', 'the campus shuttle', 'dorm move-out', 'internships', 'grocery delivery', 'the dining hall', 'club fundraising', 'used furniture'],
@@ -313,8 +319,8 @@
       if (!more || !s._order || s._k !== k) { s._order = shuffle(pool); s._k = k; ix[1] = 0; } else ix[1] = (ix[1] + 3) % s._order.length;
       for (var i = 0; i < 3; i++) { var b = el('button', 'start', s._order[(ix[1] + i) % s._order.length]); b.type = 'button'; s.appendChild(b); }
     } else if (R === '2') {
-      var qs = k ? ASKS[k].concat(ASKS['']) : ASKS[''];
-      if (!more || s._k !== k) { s._order = shuffle(qs); s._k = k; ix[2] = 0; } else ix[2] = (ix[2] + 1) % s._order.length;
+      var qs = ASKS[''];   // the flyer's own prompt, the same for every field
+      if (!s._order || s._k !== 'all') { s._order = shuffle(qs); s._k = 'all'; ix[2] = 0; } else if (more) ix[2] = (ix[2] + 1) % s._order.length;
       var card = el('div', 'ask'), q = el('p', 'ask-q', s._order[ix[2]]), use = el('button', 'start use', 'Answer this one'); use.type = 'button'; use.dataset.text = s._order[ix[2]];
       card.appendChild(q); card.appendChild(use); s.appendChild(card);
     } else {
