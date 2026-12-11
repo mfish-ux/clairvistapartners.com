@@ -101,7 +101,7 @@
 
   <div class="intro">
     <p class="kick">Immediate need &middot; Part-time internships</p>
-    <h1>No cover letter. Resume optional. <span>Two minutes.</span></h1>
+    <h1>No cover letter. No resume. <span>Two minutes.</span></h1>
   </div>
 
   <form id="f" novalidate>
@@ -165,23 +165,18 @@
     <div class="q">
       <label for="idea">An idea people called dumb or impossible</label>
       <span class="hint">Yours, or someone else's you'd have backed. Tap a start if it helps.</span>
-      <div class="starts" data-for="idea">
-        <button type="button" class="start">Everyone said nobody would pay for</button>
-        <button type="button" class="start">I was told it couldn't be done in a semester:</button>
-        <button type="button" class="start">My professor called it a waste of time:</button>
-        <button type="button" class="start">History is full of them, and my favorite is</button>
-      </div>
+      <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" required></textarea>
     </div>
     <div class="q">
       <label for="why">Why they were wrong</label>
+      <span class="hint">A line or two is plenty. It's finals.</span>
       <textarea id="why" required></textarea>
     </div>
 
     <div class="q">
-      <span class="lab">Show us more</span><span class="hint">All optional. Add whatever is easy from your phone.</span>
-      <label class="sub-l" for="link">Something you made</label>
-      <input id="link" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project">
+      <span class="lab">Something you made</span><span class="hint">Optional. A link to GitHub, a portfolio or a project, if one is handy.</span>
+      <input id="link" aria-label="Something you made" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project">
       <div class="cv" id="cvbox" hidden>
         <input id="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*">
         <label for="cv" class="cvbtn" id="cvlabel">Add your resume</label>
@@ -264,6 +259,7 @@
     g.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
       pick[q] = b.dataset.v; paint(q);
+      if (q === 'field') drawStarts();
       if (q === 'year' && AHEAD[pick.year] != null) gy.value = String(y0 + AHEAD[pick.year]);
       if (window.cvpAnswer) cvpAnswer('intern-' + q, pick[q]);
       document.getElementById('msg').textContent = '';
@@ -273,6 +269,22 @@
   var hrs = document.getElementById('hrs'), out = document.getElementById('hrsout');
   hrs.addEventListener('input', function () { out.textContent = hrs.value + (hrs.value === '40' ? '+ hours' : ' hours'); });
 
+  // idea starters for the field they picked (Mel, 11 December: "make the idea starters fun and available for each field")
+  var STARTS = {
+    '': ['Everyone said nobody would pay for', 'I was told it couldn\'t be done in a semester:', 'My professor called it a waste of time:', 'History is full of them, and my favorite is'],
+    'Engineering': ['My roommate laughed when I said I\'d automate', 'The app I\'d build if nobody could tell me no:', 'Everyone said you can\'t build that in a weekend:', 'A robot that'],
+    'Data science': ['I bet I could predict', 'Everyone thinks it\'s random, but the data says', 'The dataset nobody looks at that\'s secretly gold:', 'One chart that would settle the argument about'],
+    'Real estate, supply chain, econ': ['Everyone said nobody would rent', 'The empty building I drive past should be', 'Shipping takes forever because', 'An Econ 101 idea nobody takes seriously:'],
+    'Marketing': ['An ad no boss would approve, that I\'d run anyway:', 'The 15-second video that would make anyone care about warehouses:', 'Everyone said it would never go viral:', 'A campaign that costs zero dollars:'],
+    'Philosophy, history, liberal arts': ['History is full of them, and my favorite is', 'In 1900, everyone thought it was crazy that', 'A philosopher would back this one:', 'The idea that got someone laughed out of the room:']
+  };
+  function drawStarts() {
+    var s = document.getElementById('starts'); s.innerHTML = '';
+    (STARTS[pick.field] || STARTS['']).forEach(function (txt) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'start'; b.textContent = txt; s.appendChild(b);
+    });
+  }
+  drawStarts();
   document.querySelectorAll('.starts').forEach(function (s) {
     var box = document.getElementById(s.dataset.for);
     s.addEventListener('click', function (e) {
@@ -284,7 +296,7 @@
   var $ = function (id) { return document.getElementById(id).value.trim(); };
   // the resume: stored on our own server (FILES), and only the link travels with the application
   var FILES = window.CVP_FILES || '', cvUrl = '', cvFile = null;
-  if (FILES) document.getElementById('cvbox').hidden = false;
+  // no resume during finals (Mel, 11 December: "get rid of the resume requirement"); the upload stays built, hidden
   document.getElementById('cv').addEventListener('change', function (e) {
     var f = e.target.files[0], nm = document.getElementById('cvname'), lb = document.getElementById('cvlabel');
     cvFile = null; cvUrl = '';
