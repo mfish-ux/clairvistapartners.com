@@ -64,6 +64,16 @@
   .start { padding:7px 11px; border:1px dashed #9BA6C9; border-radius:8px; background:var(--soft); font:500 14px/1.2 Outfit; color:#1E2A55; cursor:pointer; }
   .start:active { background:#E4E9FF; }
 
+  .q .sub-l { display:block; margin-top:14px; font:700 14px/1.2 Outfit; color:#2A2D35; }
+  .pre { display:flex; align-items:stretch; margin-top:7px; border:1.5px solid #C9CDD6; border-radius:10px; overflow:hidden; background:#fff; }
+  .pre span { display:flex; align-items:center; padding:0 2px 0 13px; font:500 16px Outfit; color:var(--muted); white-space:nowrap; }
+  .pre input { margin:0; border:0; border-radius:0; padding-left:2px; box-shadow:none !important; }
+  .pre:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px rgba(0,71,255,.15); }
+  .cv { margin-top:16px; }
+  .cv input { position:absolute; width:1px; height:1px; opacity:0; }
+  .cvbtn { display:inline-block; padding:12px 16px; border:1.5px dashed var(--blue); border-radius:10px; font:700 16px Outfit; color:var(--blue); cursor:pointer; }
+  .cv input:focus-visible + .cvbtn { outline:3px solid var(--blue); outline-offset:2px; }
+  .cvname { display:block; margin-top:7px; font:400 14px/1.35 Outfit; color:var(--muted); overflow-wrap:anywhere; }
   .go { display:block; width:100%; margin-top:30px; padding:18px; border:0; border-radius:12px; background:var(--blue); color:#fff; font:800 19px/1.2 Outfit; cursor:pointer; box-shadow:4px 4px 0 var(--ink); }
   .go:disabled { opacity:.6; }
   .msg { min-height:22px; margin:12px 0 0; font:600 15px/1.35 Outfit; color:var(--red); }
@@ -169,8 +179,18 @@
       <textarea id="why" required></textarea>
     </div>
 
-    <div class="q"><label for="link">A link that shows your work</label><span class="hint">Optional. GitHub, LinkedIn, a portfolio, anything you made.</span>
-      <input id="link" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
+    <div class="q">
+      <span class="lab">Show us more</span><span class="hint">All optional. Add whatever is easy from your phone.</span>
+      <label class="sub-l" for="li">LinkedIn</label>
+      <div class="pre"><span>linkedin.com/in/</span><input id="li" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-name"></div>
+      <label class="sub-l" for="link">Something you made</label>
+      <input id="link" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project">
+      <div class="cv" id="cvbox" hidden>
+        <input id="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*">
+        <label for="cv" class="cvbtn" id="cvlabel">Add your resume</label>
+        <span class="cvname" id="cvname">PDF, Word or a photo of it, up to 8 MB.</span>
+      </div>
+    </div>
 
     <button class="go" type="submit">Send it to Mel</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -234,6 +254,31 @@
   });
 
   var $ = function (id) { return document.getElementById(id).value.trim(); };
+  // LinkedIn: they may type a handle or paste the whole address; either way we keep one clean address
+  function liUrl() {
+    var v = $('li').replace(/^https?:\/\//i, '').replace(/^(www\.)?linkedin\.com\/(in\/)?/i, '').replace(/[/?#].*$/, '');
+    return v ? 'https://www.linkedin.com/in/' + v : '';
+  }
+  // the resume: stored on our own server (FILES), and only the link travels with the application
+  var FILES = window.CVP_FILES || '', cvUrl = '', cvFile = null;
+  if (FILES) document.getElementById('cvbox').hidden = false;
+  document.getElementById('cv').addEventListener('change', function (e) {
+    var f = e.target.files[0], nm = document.getElementById('cvname'), lb = document.getElementById('cvlabel');
+    cvFile = null; cvUrl = '';
+    if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { nm.textContent = 'That file is over 8 MB. Try a PDF, or a smaller photo.'; e.target.value = ''; return; }
+    cvFile = f; nm.textContent = f.name; lb.textContent = 'Change resume';
+  });
+  function upload() {
+    if (!cvFile || !FILES || cvUrl) return Promise.resolve(true);
+    return fetch(FILES + '/upload', { method:'POST', body:cvFile, headers:{ 'Content-Type': cvFile.type || 'application/octet-stream', 'X-File-Name': encodeURIComponent(cvFile.name) } })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.url) { cvUrl = j.url; return true; } return false; }, function () { return false; });
+  }
+  // an email to Mel for each application (FILES/notify), sent after it is saved
+  function notify(subject, body, replyTo) {
+    if (!FILES) return;
+    try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:(from || '') }) }); } catch (e) {}
+  }
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = document.getElementById('msg'), miss = null;
@@ -246,21 +291,25 @@
     else if (!$('why')) miss = ['Tell us why they were wrong.', 'why'];
     if (miss) { msg.textContent = miss[0]; if (miss[1]) document.getElementById(miss[1]).focus(); return; }
 
+    var go = document.querySelector('.go'); go.disabled = true; msg.textContent = cvFile && !cvUrl ? 'Uploading your resume…' : '';
+    upload().then(function (upOk) {
+      if (!upOk) { go.disabled = false; msg.textContent = 'Your resume did not upload. Try again, or remove it and send without it.'; return; }
     var NL = String.fromCharCode(10);
     var body = [
       'Name: ' + $('name'), 'Email: ' + $('email'), 'School: ' + $('school'), 'Field: ' + pick.field,
       'Year: ' + pick.year, 'Graduates: ' + document.getElementById('gmonth').value + ' ' + gy.value,
       'Works: ' + pick.where, 'Hours a week: ' + hrs.value, 'Can start: ' + pick.start,
-      $('link') ? 'Link: ' + $('link') : '', '',
+      liUrl() ? 'LinkedIn: ' + liUrl() : '', $('link') ? 'Link: ' + $('link') : '', cvUrl ? 'Resume: ' + cvUrl : '', '',
       'An idea people called dumb or impossible:', $('idea'), '', 'Why they were wrong:', $('why')
     ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i > 0); }).join(NL);
     var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Internship: ' + pick.field + ', ' + $('school')) + '&body=' + encodeURIComponent(body);
-    var go = document.querySelector('.go'); go.disabled = true; msg.textContent = '';
     (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
       go.disabled = false;
       if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
       document.getElementById('copy').href = url.replace('mailto:' + MAIL, 'mailto:' + encodeURIComponent($('email')));
+      notify('Internship: ' + pick.field + ', ' + $('school') + ', ' + $('name'), body, $('email'));
       document.body.classList.add('sent'); window.scrollTo(0, 0);
+    });
     });
   });
 })();
