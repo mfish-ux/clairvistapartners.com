@@ -60,6 +60,11 @@
   if(visitStart){ visitId = rid(); put(store, 'cvp-visit', visitId) }
   put(store, 'cvp-last', String(now));
   function touch(){ put(store, 'cvp-last', String(Date.now())) }
+  // a visit's first page also goes to the tally at apply.clairvistapartners.com/seen, which notes the place and network
+  // from the connection, so visits from where a flyer hangs can be counted (Mel, 11 December: "watch the visits to our
+  // website from similar location"). Once per visit, the visit's random ID only; bots, the team and previews skip it.
+  if(visitStart && !skip && !preview){ try{ fetch('https://apply.clairvistapartners.com/seen', {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({page:'site', from:cut(String(page).toLowerCase().replace(/[^a-z0-9-]/g,'-'), 40) || 'index', step:'visit', v:visitId})}) }catch(e){} }
 
   // ---- once a day per device, and the date it was last here (accepted only; declined visitors count once per tab)
   var newToday, returning = false, prevDay = null;
