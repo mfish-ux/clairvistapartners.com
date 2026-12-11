@@ -7,6 +7,17 @@
 <meta name="color-scheme" content="light only">
 <title>Clairvista: a dating app for warehouses</title>
 <meta name="description" content="Clairvista spots companies about to need warehouse space and introduces them to the warehouse company that fits, before either side is looking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clairvista Partners">
+<meta property="og:title" content="Clairvista: a dating app for warehouses">
+<meta property="og:description" content="Clairvista spots companies about to need warehouse space and introduces them to the warehouse company that fits, before either side is looking.">
+<meta property="og:url" content="https://clairvistapartners.com/meet/">
+<meta property="og:image" content="https://clairvistapartners.com/meet/share-deck.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of the deck: Love before first site. A dating app for warehouses.">
+<meta name="twitter:title" content="Clairvista: a dating app for warehouses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +42,7 @@
   h1 { margin: 22px 0 0; font: 800 26px/1.15 Outfit; letter-spacing: -.01em; }
   .sub { margin: 8px 0 0; color: #2A2D35; font-size: 16px; }
   form { margin-top: 18px; }
-  label { display: block; margin-top: 12px; font: 700 10px "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  label { display: block; margin-top: 12px; font: 700 13px "Space Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
   input { display: block; width: 100%; margin-top: 5px; padding: 14px; border: 1px solid #C9CDD6; border-radius: 10px; font: 500 17px Outfit, -apple-system, sans-serif; color: var(--ink); background: #fff; -webkit-appearance: none; appearance: none; }
   input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(0,71,255,.15); }
   /* the reach-out switch (Mel, 18 November: "a toggle that indicates they would like me to reach out to learn more").
@@ -45,17 +56,54 @@
   .tog input:checked + .sw::after { transform: translateX(20px); }
   .tog input:focus-visible + .sw { outline: 3px solid var(--blue); outline-offset: 2px; }
   .tog.on { border-color: var(--blue); background: #F4F6FF; }
-  .err { min-height: 20px; margin: 8px 0 0; font-size: 14px; color: #C2261B; }
-  .go { display: block; width: 100%; margin-top: 4px; padding: 17px 18px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font: 800 18px/1.2 Outfit; cursor: pointer; }
+  .err { margin: 8px 0 0; font-size: 14px; color: #C2261B; }
+  .err:empty { display: none; }
+  .go { display: block; width: 100%; margin-top: 12px; padding: 17px 18px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font: 800 18px/1.2 Outfit; cursor: pointer; }
   .go:disabled { opacity: .7; }
   .fine { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
   .fine a { color: var(--muted); }
+
+  /* Mockup, 11 December 2026. On a phone the button "Open the deck" sat below the first screen (685 to 740 px down;
+     an iPhone shows about 664). The same things, a little closer together, bring it inside. */
+  @media (max-width: 520px) and (max-height: 760px) {
+    .ask { padding-top: max(14px, env(safe-area-inset-top)); }
+    .logo { height: 26px; }
+    .cover { width: 86%; margin: 14px auto 0; }
+    h1 { margin-top: 14px; font-size: 24px; }
+    .sub { margin-top: 6px; font-size: 15px; line-height: 1.35; }
+    form { margin-top: 8px; }
+    label { margin-top: 8px; }
+    input { margin-top: 4px; padding: 11px 14px; }
+    .tog { margin-top: 10px; padding: 8px 14px; }
+    .go { margin-top: 10px; padding: 15px 18px; }
+  }
 
   /* the pages, the way a phone shows a PDF: whole pages, full width, pinch to zoom */
   .pdf { max-width: 1100px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 6px 4px; }
   .pdf img { display: block; width: 100%; height: auto; aspect-ratio: 1333 / 750; margin: 0 0 8px; background: #fff; box-shadow: 0 1px 2px rgba(10,11,16,.2), 0 4px 12px rgba(10,11,16,.08); }
   .count { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 6px 13px; border-radius: 99px; background: rgba(10,11,16,.74); color: #fff; font: 600 13px Outfit; opacity: 0; transition: opacity .35s; pointer-events: none; }
   .count.on { opacity: 1; }
+  /* Mockup, 11 December 2026: one page, full screen. The stack stays as it was (a PDF on a phone). A tap on a page
+     opens that page alone; on a phone held upright it is turned on its side so it fills the long edge of the screen. */
+  .pdf img { cursor: zoom-in; }
+  .hint { display: none; margin: 2px 0 10px; text-align: center; font: 600 14px/1.3 Outfit; color: #3A3E47; }
+  @media (max-width: 700px) { .hint { display: block; } }
+  .view { position: fixed; inset: 0; z-index: 20; background: #0A0B10; overflow: hidden; touch-action: pinch-zoom; }
+  .stage { position: absolute; top: 50%; left: 50%; width: 100vw; height: 100vh; height: 100dvh; transform: translate(-50%, -50%); }
+  @media (orientation: portrait) and (max-width: 700px) {
+    .stage { width: 100vh; width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+  }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .view button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(10,11,16,.62); color: #fff; font: 400 28px/1 Outfit, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .3s; }
+  .view button:disabled { opacity: .25; }
+  /* the arrows and the count step aside after a moment so nothing covers the page; a tap brings them back */
+  .view.quiet button, .view.quiet .v-n { opacity: 0; pointer-events: none; }
+  .v-x { top: 8px; right: 8px; }
+  .v-prev { left: 8px; bottom: 8px; }
+  .v-next { right: 8px; bottom: 8px; }
+  .v-n { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 5px 12px; border-radius: 99px; background: rgba(10,11,16,.62); color: #fff; font: 600 13px Outfit; transition: opacity .3s; }
+  body.viewing { overflow: hidden; }
+  body.viewing .count { display: none; }
 
   /* after the last page */
   .after { max-width: 440px; margin: 0 auto; padding: 18px 16px max(34px, env(safe-area-inset-bottom)); }
@@ -69,8 +117,8 @@
   .save { display: block; margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font: 800 18px/1.2 Outfit; }
   .reach { margin-top: 14px; border-top: 1px solid #C3C7CF; }
   .reach a { display: block; padding: 13px 2px; border-bottom: 1px solid #C3C7CF; color: var(--ink); text-decoration: none; font: 700 18px/1.25 Outfit; overflow-wrap: anywhere; }
-  .reach .k { display: block; margin-bottom: 2px; font: 700 10px "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
-  .after footer { margin-top: 20px; text-align: center; font: 400 11px "Space Mono", monospace; color: var(--muted); }
+  .reach .k { display: block; margin-bottom: 2px; font: 700 13px "Space Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+  .after footer { margin-top: 20px; text-align: center; font: 400 13px "Space Mono", monospace; color: var(--muted); }
   .after footer a { color: inherit; }
 </style>
 </head>
@@ -93,6 +141,7 @@
 </main>
 
 <div class="pdf" id="pdf" hidden>
+  <p class="hint">Tap a page for the full screen.</p>
   <img data-src="pages/p1.webp" width="2666" height="1500" alt="1. Love before first site. A dating app for warehouses. Because warehouses get lonely too.">
   <img data-src="pages/p2.webp" width="2666" height="1500" alt="2. A hit at Halloween. A crisis before Christmas.">
   <img data-src="pages/p3.webp" width="2666" height="1500" alt="3. Right space. Right customer. Wrong timing.">
@@ -116,6 +165,15 @@
   <footer><a href="/">clairvistapartners.com</a></footer>
 </section>
 <div class="count" id="count" aria-hidden="true">1 / 7</div>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="One page, full screen" hidden>
+  <div class="stage" id="stage">
+    <img id="v-img" alt="">
+    <button class="v-x" id="v-x" type="button" aria-label="Back to all seven pages">&times;</button>
+    <button class="v-prev" id="v-prev" type="button" aria-label="The page before">&lsaquo;</button>
+    <button class="v-next" id="v-next" type="button" aria-label="The next page">&rsaquo;</button>
+    <span class="v-n" id="v-n" aria-live="polite">1 / 7</span>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -185,6 +243,54 @@
       clearTimeout(t); t = setTimeout(function () { count.classList.remove("on"); }, 1100);
     }, { passive: true });
   }
+  // One page, full screen (mockup, 11 December 2026). Tap a page in the stack to open it alone; the arrows, a swipe or
+  // the arrow keys turn the page; the X, Escape or the phone's Back button return to the stack at the page last seen.
+  // Nothing here is saved or counted.
+  var view = $("view"), vimg = $("v-img"), vn = $("v-n"), vprev = $("v-prev"), vnext = $("v-next"), at = 0, pushed = false, qt = null;
+  function wake() { view.classList.remove("quiet"); clearTimeout(qt); qt = setTimeout(function () { view.classList.add("quiet"); }, 2600); }
+  function pages() { return pdf.querySelectorAll("img"); }
+  function show(i) {
+    var ps = pages(); at = Math.max(0, Math.min(ps.length - 1, i));
+    vimg.src = ps[at].currentSrc || ps[at].src || ps[at].getAttribute("data-src"); vimg.alt = ps[at].alt;
+    vn.textContent = (at + 1) + " / " + ps.length; vprev.disabled = at === 0; vnext.disabled = at === ps.length - 1; wake();
+  }
+  function openView(i) {
+    show(i); view.hidden = false; document.body.classList.add("viewing");
+    try { history.pushState({ cvpPage: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
+    $("v-x").focus({ preventScroll: true });
+  }
+  function closeView(fromBack) {
+    if (view.hidden) return;
+    view.hidden = true; document.body.classList.remove("viewing");
+    var p = pages()[at]; if (p) { p.scrollIntoView({ block: "center" }); }
+    if (pushed && !fromBack) { pushed = false; try { history.back(); } catch (e) {} } else pushed = false;
+  }
+  pdf.addEventListener("click", function (e) {
+    var ps = pages(); for (var i = 0; i < ps.length; i++) if (ps[i] === e.target) { openView(i); return; }
+  });
+  $("v-x").addEventListener("click", function () { closeView(false); });
+  vimg.addEventListener("click", function () { if (view.classList.contains("quiet")) wake(); else { clearTimeout(qt); view.classList.add("quiet"); } });
+  view.addEventListener("mousemove", wake);
+  vprev.addEventListener("click", function () { show(at - 1); });
+  vnext.addEventListener("click", function () { show(at + 1); });
+  window.addEventListener("popstate", function () { closeView(true); });
+  document.addEventListener("keydown", function (e) {
+    if (view.hidden) return; wake();
+    if (e.key === "Escape") closeView(false); else if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1);
+  });
+  // a swipe along the page's own long edge turns the page; with two fingers the phone's own zoom is left alone
+  var sx = 0, sy = 0, one = false;
+  view.addEventListener("touchstart", function (e) { one = e.touches.length === 1; if (one) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  view.addEventListener("touchend", function (e) {
+    if (!one || e.changedTouches.length !== 1) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;       // zoomed in: the finger is panning
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    var turned = window.matchMedia("(orientation: portrait) and (max-width: 700px)").matches;
+    var along = turned ? dy : dx, across = turned ? dx : dy;
+    if (Math.abs(along) < 50 || Math.abs(along) < Math.abs(across) * 1.5) return;
+    show(at + (along < 0 ? 1 : -1));
+  }, { passive: true });
+
   // the reach-out switch: lit while on; after the pages, those who asked see that Mel will be in touch
   var rq = $("rq"), tog = $("tog");
   rq.addEventListener("change", function () { tog.classList.toggle("on", rq.checked); });

@@ -12,30 +12,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* the page not found: the two of them on their stretch of counter, the line, the way back; centered on white */
-.lost{max-width:1320px;min-height:calc(100svh - 160px);margin:0 auto;padding:clamp(36px,8vh,88px) clamp(16px,5vw,80px) clamp(44px,9vh,96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vh,40px);text-align:center}
-.lost .home-figs{align-self:center;margin:0;padding:0 clamp(16px,2.4vw,32px)}
-.lost .home-figs .s-fig img{height:clamp(150px,24vh,216px)}
-.lost h1{font:400 clamp(32px,min(3.5vw,6.2vh),60px)/1.04 Outfit;letter-spacing:-.035em}
-.lost h1 span,.lost h1 b{display:block;text-wrap:balance}
-.lost h1 b{font-weight:800}
-.lost .ways{justify-content:center}
-@media (max-width:960px){.lost .ways{width:100%;max-width:560px}}
-</style>
+<link rel="stylesheet" href="/prism.css">
 <script>window.CVP_PAGE='404'</script>
 <script src="/capture.js"></script>
 </head>
 <body>
 <header class="bar"><a class="brand" href="/"><img src="/assets/logo.png" alt="Clairvista Partners" width="132" height="38"></a><nav class="nav" aria-label="Site"><a href="/companies.html" data-goatcounter-click="nav-i-have-stuff">I have stuff</a><a href="/warehouses.html" data-goatcounter-click="nav-i-have-space">I have space</a><a href="/how-it-works.html" data-goatcounter-click="nav-how">How it works</a><a href="/about.html" data-goatcounter-click="nav-about">About</a><a href="/partners.html" data-goatcounter-click="nav-partners">Partnerships</a></nav><button class="talk" type="button" data-leaflet data-goatcounter-click="open-easy-call-top" title="There are plenty of fish in the sea.">Let&#39;s talk</button></header>
-<main class="lost">
-  <div class="s-figs home-figs"><figure class="s-fig her" data-go="/companies.html" data-say="I have stuff"><img src="/assets/fig-her-a.webp" alt="Ink drawing of the head of operations on a diner stool, searching her phone"></figure><figure class="s-fig him" data-go="/warehouses.html" data-say="I have space"><img src="/assets/fig-him-b.webp" alt="Ink drawing of the warehouse manager on a diner stool, phone in hand, scratching his head"></figure></div>
-  <h1><span>That page is not here.</span> <b>The counter is.</b></h1>
-  <div class="ways">
-    <a class="way primary" href="/" data-goatcounter-click="notfound-back">Back to the counter</a>
-    <a class="way" href="/companies.html" data-goatcounter-click="notfound-i-have-stuff">I have stuff</a>
-    <a class="way" href="/warehouses.html" data-goatcounter-click="notfound-i-have-space">I have space</a>
-  </div>
+<main class="prism tab">
+  <!-- Page not found (24 November 2026): the home page's first screen, with the counter drawn beside the line. -->
+  <section class="pr-hero wrap" aria-labelledby="pr-h1">
+    <div class="pr-words">
+      <p class="pr-kick">Page not found</p>
+      <h1 id="pr-h1">That page is not here.<br><b>The counter is.</b></h1>
+      <span class="pr-rule" aria-hidden="true"></span>
+      <div class="ways pr-ways">
+        <a class="way primary" href="/" data-goatcounter-click="notfound-back">Go to the home page</a>
+        <a class="way" href="/companies.html" data-goatcounter-click="notfound-i-have-stuff">I have stuff</a>
+        <a class="way" href="/warehouses.html" data-goatcounter-click="notfound-i-have-space">I have space</a>
+      </div>
+    </div>
+    <figure class="pr-pic"><img src="/assets/diner-cook.webp" alt="The two of them at the diner counter, phones down, while the cook pours their coffee" width="1376" height="768"></figure>
+  </section>
 </main>
 
 <footer class="foot">
@@ -49,10 +46,7 @@
   </div>
   <div class="f-base"><span>&copy; 2026 Clairvista Partners &middot; Needham, Massachusetts</span><span>Prism is coming soon. An early look, and it will change as we build it.</span></div>
 </footer>
-<script src="/cast.js"></script>
-<script src="/life.js"></script>
-<script src="/pair.js"></script>
-<script src="/foot.js"></script>
 <script src="/slow.js"></script>
+<script src="/menu.js"></script>
 </body>
 </html>

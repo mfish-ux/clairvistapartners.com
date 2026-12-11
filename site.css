@@ -636,6 +636,16 @@ main.lost h1{font-size:var(--fs-hero);line-height:var(--lh-hero)}
   /* finger-sized targets without changing how the menu, the tag or the footer look */
   .nav a,.f-cols a,.f-chat{position:relative}
   .nav a:after,.bar .talk:after,.f-cols a:after,.f-chat:after{content:"";position:absolute;left:-6px;right:-6px;top:-9px;bottom:-9px}
+  /* Mockup, 11 December 2026. Measured by what a finger can hit, the menu tabs had 39px and the stacked footer links
+     27 to 28, against a guideline of 44. The menu keeps its look: its row reaches 5px higher, unseen. The footer links
+     each get a 44px row, so the footer's lists stand a little taller. */
+  .nav{padding-top:11px;margin-top:-5px}
+  .f-cols div{gap:0}
+  .f-cols a,.f-chat{padding:12px 0}
+  .f-cols a:after,.f-chat:after{display:none}
+  /* a small arrow at the right end of the menu while more tabs lie past it (menu.js says when) */
+  .bar{position:relative}
+  .bar.more:after{content:"";position:absolute;right:calc(var(--gutter) - 12px);bottom:11px;width:44px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%230047FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 4px center/8px 13px no-repeat,linear-gradient(90deg,rgba(255,255,255,0),#fff 60%)}
 }
 
 /* ----- the footer ----- */
@@ -830,6 +840,9 @@ main.lost h1{font-size:var(--fs-hero);line-height:var(--lh-hero)}
 @media (max-width:960px){
   .gtiles{gap:0}
   .gtiles li{padding:var(--s3) 0}
+  /* Mockup, 11 December 2026: on a phone the answer line runs the full width under the picture, so its example
+     ("e.g. 5 minutes to the interstate") is no longer cut off in the middle of a word */
+  .gtiles .ck-in{grid-column:1/-1}
   .glist{grid-template-columns:minmax(0,1fr)}
   .glist li:nth-child(2){border-top:1px solid var(--line)}
 }

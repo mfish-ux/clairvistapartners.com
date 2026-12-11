@@ -1,24 +1,7 @@
 // The five tabs (I have space, I have stuff, How it works, About, Partnerships), 24 November 2026.
-// Three small jobs: the phone menu starts on the current tab; the first screen's button starts the checklist;
-// and the early list at the foot of the page saves an address with the site's own Send (capture.js).
+// Two small jobs: the first screen's button starts the checklist; and the early list at the foot of the page saves an address with the site's own Send (capture.js).
+// The phone menu moved to menu.js on 11 December (mockup), so every page with the menu runs it.
 (function(){
-  // The phone menu scrolls sideways. It moves only as far as it must to show the current tab whole, so the tabs
-  // before it are not cut where there is room for them. An edge fades only while more tabs lie past it.
-  var cur = document.querySelector('.nav [aria-current="page"]'), nav = cur && cur.parentNode;
-  if(nav){
-    var room = function(){ return nav.clientWidth - 44 };   // the right end of the menu fades out, so keep clear of it
-    if(nav.scrollWidth > nav.clientWidth){
-      var right = cur.getBoundingClientRect().right - nav.getBoundingClientRect().left;
-      if(right > room()) nav.scrollLeft += right - room();
-    }
-    var edge = function(){
-      var over = nav.scrollWidth > nav.clientWidth + 1;
-      nav.classList.toggle('more-left', over && nav.scrollLeft > 2);
-      nav.classList.toggle('end', !over || nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
-    };
-    nav.addEventListener('scroll', edge, {passive:true}); addEventListener('resize', edge); edge();
-  }
-
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // The checklist is open on a laptop, where there is room for it, and folded on a phone, where the page is long.
