@@ -37,6 +37,13 @@ main.prism{--pr-h1:clamp(32px,3.5vw,54px);display:block}
 .pr-n{font-size:14px;font-weight:700;fill:var(--obsidian)}
 .pr-s{font-size:13px;font-weight:500;fill:#3A3D48}
 .pr-need{font-size:14px;font-weight:700;fill:var(--blue)}
+/* The reach map in the card (11 December 2026): each building's hour by truck grows out from the building, then the customers appear. */
+.pr-reach{animation:prReach 1.1s cubic-bezier(.2,.7,.2,1) .55s both}
+.pr-reach-b{animation-delay:1.15s}
+.pr-cust circle{animation:prDot .45s ease-out 1.9s both}
+@keyframes prReach{from{opacity:0;transform:scale(.12)}}
+@keyframes prDot{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pr-reach,.pr-cust circle{animation:none}}
 
 .pr-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px 22px 0}
 .pr-tile{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--r-sm);background:var(--sunk)}
