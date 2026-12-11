@@ -63,6 +63,10 @@
   .starts { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
   .start { padding:7px 11px; border:1px dashed #9BA6C9; border-radius:8px; background:var(--soft); font:500 14px/1.2 Outfit; color:#1E2A55; cursor:pointer; }
   .start:active { background:#E4E9FF; }
+  .ask { width:100%; padding:14px 16px; border:1px solid #C9D3F5; border-radius:12px; background:var(--soft); }
+  .ask-q { margin:0 0 10px; font:700 18px/1.3 Outfit; color:var(--ink); }
+  .start.use { border-style:solid; background:#fff; font-weight:700; }
+  .again { padding:7px 12px; border:0; border-radius:8px; background:var(--ink); color:#fff; font:700 14px/1.2 Outfit; cursor:pointer; }
 
   .q .sub-l { display:block; margin-top:14px; font:700 14px/1.2 Outfit; color:#2A2D35; }
   .pre { display:flex; align-items:stretch; margin-top:7px; border:1.5px solid #C9CDD6; border-radius:10px; overflow:hidden; background:#fff; }
@@ -164,7 +168,7 @@
 
     <div class="q">
       <label for="idea">An idea people called dumb or impossible</label>
-      <span class="hint">Yours, or someone else's you'd have backed. Tap a start if it helps.</span>
+      <span class="hint">Yours, or someone else's you'd have backed. Tap a start and finish the sentence.</span>
       <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" required></textarea>
     </div>
@@ -269,27 +273,67 @@
   var hrs = document.getElementById('hrs'), out = document.getElementById('hrsout');
   hrs.addEventListener('input', function () { out.textContent = hrs.value + (hrs.value === '40' ? '+ hours' : ' hours'); });
 
-  // idea starters for the field they picked (Mel, 11 December: "make the idea starters fun and available for each field")
+  // idea help for the field they picked, three ways to try (Mel, 11 December: "they can be deeper too. maybe add a
+  // button to generate new ideas. do 3 renditions"). ?r=1 starters with a shuffle, ?r=2 one question at a time,
+  // ?r=3 an idea generator ("What if X worked like Y?").
+  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '1';   // starters that open the story of a dumb idea (Mel: "i asked you to generate conversation starters")
   var STARTS = {
-    '': ['The group chat said it would never work:', 'Shark Tank would pass on this, and they\'d be wrong:', 'Everyone said nobody would pay for', 'My idea that got left on read:'],
-    'Engineering': ['An app my friends would actually keep on their home screen:', 'Everyone said it needed a whole team, but I\'d build', 'The thing on campus I\'d fix with one weekend of code:', 'An AI that finally'],
-    'Data science': ['I could predict the dining hall line with', 'Everyone thinks it\'s random, but the data says', 'The stat that would end every argument in my group chat:', 'Spotify Wrapped, but for'],
-    'Real estate, supply chain, econ': ['Why does my package take five days when', 'Free shipping isn\'t free, and here\'s the fix:', 'The empty storefront near campus should be', 'Everyone said nobody would rent'],
-    'Marketing': ['A TikTok that would make warehouses go viral:', 'A Super Bowl ad I could make for zero dollars:', 'A brand everyone wrote off that I\'d bring back:', 'Everyone said nobody would watch'],
-    'Philosophy, history, liberal arts': ['The take that got me side-eye in seminar:', 'History\'s best comeback story is', 'Every big idea sounded crazy at first, like', 'Plato would have hated this one, which is why I like it:']
+    '': ['My group chat roasted me for this one:', 'Everyone said nobody would ever pay for', 'I pitched this at dinner and got laughed at:', 'A teacher told me this was a waste of time:', 'Shark Tank would pass on it, but', 'It sounded dumb until you realize', 'My parents still think this is a phase:', 'People said it was impossible because', 'The idea I almost didn\'t say out loud:'],
+    'Engineering': ['Everyone said you\'d need a whole team to build', 'My roommate said nobody would download an app that', 'I was told the tech wasn\'t there yet for', 'A hackathon judge called this pointless:', 'People said AI could never', 'The side project my friends called a waste of a weekend:', 'Everyone said the hardware would cost too much for'],
+    'Data science': ['Everyone said you can\'t predict', 'People called it a coincidence, but the data said', 'They said that data didn\'t exist, so I', 'My professor said the sample was too small to show', 'Everyone said it was just noise:', 'Nobody believed the chart that showed'],
+    'Real estate, supply chain, econ': ['Everyone said nobody would rent', 'People told me nobody would pay to share', 'They said the margins could never work on', 'Everyone said the big companies already had this covered:', 'They said shipping it would cost more than it\'s worth:', 'Someone told me that empty space would never fill:'],
+    'Marketing': ['Everyone said nobody would watch a video about', 'No boss would ever approve this campaign:', 'People said this brand was too boring to market:', 'They said it would never go viral:', 'Everyone said you need a big budget to', 'The post people said was too weird to make:'],
+    'Philosophy, history, liberal arts': ['History called this crazy, and history was wrong:', 'My seminar laughed when I argued', 'Everyone thought it was impossible that', 'Before it worked, everyone called it a fad:', 'A thinker was mocked for saying', 'The idea from history I\'d have bet on when nobody else did:']
   };
-  function drawStarts() {
-    var s = document.getElementById('starts'); s.innerHTML = '';
-    (STARTS[pick.field] || STARTS['']).forEach(function (txt) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'start'; b.textContent = txt; s.appendChild(b);
-    });
+  var ASKS = {
+    '': ['What does everyone on campus complain about that nobody has fixed?', 'Which idea did the group chat roast that you still think about?', 'What would you pitch on Shark Tank that they\'d pass on, and regret?', 'What do you pay for every month that should cost half as much?', 'What rule does everyone follow that nobody can explain?', 'Which business do your parents call a fad that you think is here to stay?', 'What is free right now that people would happily pay for?', 'Which industry still runs on phone calls and spreadsheets?'],
+    'Engineering': ['What app would you build if nobody could tell you no?', 'What do people still do by hand that software should do?', 'Which app would you rebuild from scratch, and what would you cut?', 'What would you ship in one weekend if finals didn\'t exist?', 'What did you build because the existing tool drove you crazy?', 'What on campus could you fix with one weekend of code?', 'What should AI finally do for you that it still can\'t?'],
+    'Data science': ['What could you predict about campus if you had the data?', 'What number does everyone quote that you think is wrong?', 'What looks random but isn\'t?', 'If you could have any one dataset, what would you do with it?', 'What would Spotify Wrapped look like for something that isn\'t music?', 'What stat would end an argument in your group chat for good?', 'What did you predict that came true?'],
+    'Real estate, supply chain, econ': ['Why does a package take five days when the thing sits 30 miles away?', 'Free shipping isn\'t free. Who is actually paying, and how would you fix it?', 'Plenty of warehouses sit partly empty for months. What would you do with that space?', 'What should the empty storefront nearest campus become?', 'Where do buyers and sellers keep missing each other?', 'What price makes no sense once you look closely?', 'What do big companies waste that a small company would pay for?'],
+    'Marketing': ['How would you make warehouses go viral on TikTok?', 'What Super Bowl ad could you make for zero dollars?', 'Which brand made something boring impossible to ignore?', 'Which brand did everyone write off that you\'d bring back?', 'Which marketing rule would you break on purpose?', 'Which campaign got you to buy something, and why did it work?', 'How would you get 1,000 people to care about something nobody talks about?'],
+    'Philosophy, history, liberal arts': ['What take got you side-eye in seminar, and were you right?', 'What do we believe today that we\'ll be embarrassed about in 20 years?', 'Which crazy idea from history turned out right?', 'What would Plato hate about your favorite app?', 'What is the best argument you ever lost?', 'What question does nobody in your major ask, but should?', 'Which idea from history explains startups better than any business book?']
+  };
+  var XS = {
+    '': ['textbooks', 'the campus shuttle', 'dorm move-out', 'internships', 'grocery delivery', 'the dining hall', 'club fundraising', 'used furniture'],
+    'Engineering': ['group projects', 'office hours', 'the campus Wi-Fi', 'package lockers', 'parking', 'sharing lab equipment'],
+    'Data science': ['the dining hall line', 'course registration', 'the gym at 5 PM', 'job postings', 'concert ticket prices', 'restaurant wait times'],
+    'Real estate, supply chain, econ': ['warehouses', 'empty storefronts', 'trucks driving back empty', 'storing your stuff over the summer', 'holiday shipping', 'parking lots at night'],
+    'Marketing': ['a warehouse', 'a boring business-to-business company', 'the campus newspaper', 'a local pizza place', 'LinkedIn posts', 'a forklift'],
+    'Philosophy, history, liberal arts': ['the Socratic method', 'a museum archive', 'debate club', 'old newspapers', 'a library', 'a town hall meeting']
+  };
+  var YS = ['Airbnb', 'Spotify Wrapped', 'a dating app', 'Uber surge pricing', 'a Costco membership', 'Pokémon cards', 'Venmo', 'a Duolingo streak', 'a group chat', 'Shark Tank', 'a thrift store', 'a fantasy football league'];
+  var seen3 = {}, ix = { 1: 0, 2: 0 };
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function put(text) { var box = document.getElementById('idea'); box.value = /\n$/.test(text) ? text : text + ' '; box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function drawStarts(more) {
+    var s = document.getElementById('starts'), k = pick.field; s.innerHTML = '';
+    if (R === '1') {
+      var pool = STARTS[k] || STARTS[''];
+      if (!more || !s._order || s._k !== k) { s._order = shuffle(pool); s._k = k; ix[1] = 0; } else ix[1] = (ix[1] + 3) % s._order.length;
+      for (var i = 0; i < 3; i++) { var b = el('button', 'start', s._order[(ix[1] + i) % s._order.length]); b.type = 'button'; s.appendChild(b); }
+    } else if (R === '2') {
+      var qs = ASKS[k] || ASKS[''];
+      if (!more || s._k !== k) { s._order = shuffle(qs); s._k = k; ix[2] = 0; } else ix[2] = (ix[2] + 1) % s._order.length;
+      var card = el('div', 'ask'), q = el('p', 'ask-q', s._order[ix[2]]), use = el('button', 'start use', 'Answer this one'); use.type = 'button'; use.dataset.text = s._order[ix[2]];
+      card.appendChild(q); card.appendChild(use); s.appendChild(card);
+    } else {
+      var xs = XS[k] || XS[''], x, y, tries = 0;
+      do { x = xs[Math.floor(Math.random() * xs.length)]; y = YS[Math.floor(Math.random() * YS.length)]; tries++; } while (seen3[x + y] && tries < 30);
+      seen3[x + y] = 1;
+      var line = 'What if ' + x + ' worked like ' + y + '?';
+      var card3 = el('div', 'ask'), q3 = el('p', 'ask-q', line), use3 = el('button', 'start use', 'Run with this one'); use3.type = 'button'; use3.dataset.text = line;
+      card3.appendChild(q3); card3.appendChild(use3); s.appendChild(card3);
+    }
+    var again = el('button', 'again', R === '1' ? 'Show me different ones' : R === '2' ? 'Ask me another' : 'Spin again'); again.type = 'button'; again.dataset.again = '1'; s.appendChild(again);
   }
   drawStarts();
   document.querySelectorAll('.starts').forEach(function (s) {
     var box = document.getElementById(s.dataset.for);
     s.addEventListener('click', function (e) {
+      if (e.target.closest('[data-again]')) { drawStarts(true); return; }
       var b = e.target.closest('.start'); if (!b) return;
-      box.value = b.textContent + ' '; box.focus(); box.setSelectionRange(box.value.length, box.value.length);
+      put(b.dataset.text ? b.dataset.text + '\n' : b.textContent);
     });
   });
 
