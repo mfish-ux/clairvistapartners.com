@@ -300,7 +300,7 @@
   // an email to Mel for each application (FILES/notify), sent after it is saved
   function notify(subject, body, replyTo) {
     if (!FILES) return;
-    try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:(from || '') }) }); } catch (e) {}
+    try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:src }) }); } catch (e) {}
   }
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
