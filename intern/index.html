@@ -168,7 +168,7 @@
 
     <div class="q">
       <label for="idea">An idea people called dumb or impossible</label>
-      <span class="hint">Yours, or someone else's you'd have backed. Tap a start and finish the sentence.</span>
+      <span class="hint">Yours, or someone else's you'd have backed. Stuck? Try one of these.</span>
       <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" required></textarea>
     </div>
@@ -276,7 +276,7 @@
   // idea help for the field they picked, three ways to try (Mel, 11 December: "they can be deeper too. maybe add a
   // button to generate new ideas. do 3 renditions"). ?r=1 starters with a shuffle, ?r=2 one question at a time,
   // ?r=3 an idea generator ("What if X worked like Y?").
-  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '1';   // starters that open the story of a dumb idea (Mel: "i asked you to generate conversation starters")
+  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '2';   // general prompts that evoke what to write (Mel: "general prompts that can evoke ideas what to write")
   var STARTS = {
     '': ['My group chat roasted me for this one:', 'Everyone said nobody would ever pay for', 'I pitched this at dinner and got laughed at:', 'A teacher told me this was a waste of time:', 'Shark Tank would pass on it, but', 'It sounded dumb until you realize', 'My parents still think this is a phase:', 'People said it was impossible because', 'The idea I almost didn\'t say out loud:'],
     'Engineering': ['Everyone said you\'d need a whole team to build', 'My roommate said nobody would download an app that', 'I was told the tech wasn\'t there yet for', 'A hackathon judge called this pointless:', 'People said AI could never', 'The side project my friends called a waste of a weekend:', 'Everyone said the hardware would cost too much for'],
@@ -313,7 +313,7 @@
       if (!more || !s._order || s._k !== k) { s._order = shuffle(pool); s._k = k; ix[1] = 0; } else ix[1] = (ix[1] + 3) % s._order.length;
       for (var i = 0; i < 3; i++) { var b = el('button', 'start', s._order[(ix[1] + i) % s._order.length]); b.type = 'button'; s.appendChild(b); }
     } else if (R === '2') {
-      var qs = ASKS[k] || ASKS[''];
+      var qs = k ? ASKS[k].concat(ASKS['']) : ASKS[''];
       if (!more || s._k !== k) { s._order = shuffle(qs); s._k = k; ix[2] = 0; } else ix[2] = (ix[2] + 1) % s._order.length;
       var card = el('div', 'ask'), q = el('p', 'ask-q', s._order[ix[2]]), use = el('button', 'start use', 'Answer this one'); use.type = 'button'; use.dataset.text = s._order[ix[2]];
       card.appendChild(q); card.appendChild(use); s.appendChild(card);
