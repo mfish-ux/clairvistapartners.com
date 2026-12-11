@@ -102,7 +102,7 @@
   <div class="intro">
     <p class="kick">Immediate need &middot; Part-time internships</p>
     <h1>No cover letter. Resume optional. <span>Two minutes.</span></h1>
-    <p class="sub">We already filled in what we could. Change anything that's wrong, add the rest, and it goes straight to our founder, Mel Fish.</p>
+    <p class="sub" id="sub">Most of it is taps. Our defaults are already set, your school fills itself in from your school email, and it all goes straight to our founder, Mel Fish.</p>
   </div>
 
   <form id="f" novalidate>
@@ -117,8 +117,8 @@
       </div>
     </div>
 
+    <div class="q"><label for="email">Your email</label><span class="hint">Your school email fills in your school.</span><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="q"><label for="name">Your name</label><input id="name" type="text" autocomplete="name" required></div>
-    <div class="q"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="q"><label for="school">Your school</label>
       <input id="school" type="text" list="schools" autocomplete="organization" required>
       <datalist id="schools">
@@ -218,10 +218,29 @@
   var MAIL = 'mfish@clairvistapartners.com';
   var FIELDS = { engineering:'Engineering', data:'Data science', market:'Real estate, supply chain, econ', marketing:'Marketing', arts:'Philosophy, history, liberal arts' };
   var pick = { field:'', year:'', where:'Hybrid', start:'Now' };   // our defaults, already on
-  var from = (/[?&]from=campus-([a-z]+)/i.exec(location.search) || [])[1];
+  // the flyer's tag: campus-<field>, or campus-<field>-<school> for a batch printed for one campus
+  var tag = (/[?&]from=campus-([a-z]+)(?:-([a-z]+))?/i.exec(location.search) || []);
+  var from = tag[1] && tag[1].toLowerCase(), at = tag[2] && tag[2].toLowerCase();
   var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1 };
-  if (!from || !GATE[from.toLowerCase()]) { document.body.classList.add('shut'); return; }
-  if (FIELDS[from.toLowerCase()]) pick.field = FIELDS[from.toLowerCase()];
+  if (!from || !GATE[from]) { document.body.classList.add('shut'); return; }
+  if (FIELDS[from]) pick.field = FIELDS[from];
+  // schools by flyer batch and by email address, so the student types their school only if neither tells us
+  var SCHOOLS = { mit:'MIT', harvard:'Harvard', bu:'Boston University', northeastern:'Northeastern', neu:'Northeastern', bc:'Boston College',
+    tufts:'Tufts', babson:'Babson', bentley:'Bentley', olin:'Olin', brandeis:'Brandeis', wellesley:'Wellesley', umb:'UMass Boston',
+    suffolk:'Suffolk', emerson:'Emerson', wit:'Wentworth', wentworth:'Wentworth', wpi:'WPI', berklee:'Berklee', simmons:'Simmons', husky:'Northeastern' };
+  var schoolEl = document.getElementById('school'), typedSchool = false;
+  if (at && SCHOOLS[at]) schoolEl.value = SCHOOLS[at];
+  schoolEl.addEventListener('input', function () { typedSchool = true; });
+  document.getElementById('email').addEventListener('input', function (e) {
+    if (typedSchool) return;
+    var m = /@(?:[a-z0-9-]+\.)*?([a-z0-9-]+)\.edu$/i.exec(e.target.value.trim());
+    var s = m && SCHOOLS[m[1].toLowerCase()];
+    if (s) schoolEl.value = s; else if (!at) schoolEl.value = '';
+  });
+  var sub = document.getElementById('sub');
+  if (pick.field && at && SCHOOLS[at]) sub.textContent = 'Your field and school are already filled in, and so are our defaults. Change anything that is wrong, add the rest, and it goes straight to our founder, Mel Fish.';
+  else if (at && SCHOOLS[at]) sub.textContent = 'Your school is already filled in and our defaults are set, so most of the rest is taps. It all goes straight to our founder, Mel Fish.';
+  else if (pick.field) sub.textContent = 'Your field is already picked and our defaults are set. Your school email fills in your school, and it all goes straight to our founder, Mel Fish.';
 
   // graduation years: this year and the next five, guessed from the year they tap
   var y0 = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0), gy = document.getElementById('gyear');
