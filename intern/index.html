@@ -168,7 +168,7 @@
 
     <div class="q">
       <label for="idea">An idea people called dumb or impossible</label>
-      <span class="hint">Yours: something you thought of, tried, or still believe in. Stuck? Try one of these.</span>
+      <span class="hint">Yours: something you thought of, tried, or still believe in. Tap a start and finish the sentence.</span>
       <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" required></textarea>
     </div>
@@ -276,14 +276,9 @@
   // idea help for the field they picked, three ways to try (Mel, 11 December: "they can be deeper too. maybe add a
   // button to generate new ideas. do 3 renditions"). ?r=1 starters with a shuffle, ?r=2 one question at a time,
   // ?r=3 an idea generator ("What if X worked like Y?").
-  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '2';   // general prompts that evoke what to write (Mel: "general prompts that can evoke ideas what to write")
+  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '1';   // the first few words of their own story (Mel: "just like the first few words of sentence")
   var STARTS = {
-    '': ['My group chat roasted me for this one:', 'Everyone said nobody would ever pay for', 'I pitched this at dinner and got laughed at:', 'A teacher told me this was a waste of time:', 'Shark Tank would pass on it, but', 'It sounded dumb until you realize', 'My parents still think this is a phase:', 'People said it was impossible because', 'The idea I almost didn\'t say out loud:'],
-    'Engineering': ['Everyone said you\'d need a whole team to build', 'My roommate said nobody would download an app that', 'I was told the tech wasn\'t there yet for', 'A hackathon judge called this pointless:', 'People said AI could never', 'The side project my friends called a waste of a weekend:', 'Everyone said the hardware would cost too much for'],
-    'Data science': ['Everyone said you can\'t predict', 'People called it a coincidence, but the data said', 'They said that data didn\'t exist, so I', 'My professor said the sample was too small to show', 'Everyone said it was just noise:', 'Nobody believed the chart that showed'],
-    'Real estate, supply chain, econ': ['Everyone said nobody would rent', 'People told me nobody would pay to share', 'They said the margins could never work on', 'Everyone said the big companies already had this covered:', 'They said shipping it would cost more than it\'s worth:', 'Someone told me that empty space would never fill:'],
-    'Marketing': ['Everyone said nobody would watch a video about', 'No boss would ever approve this campaign:', 'People said this brand was too boring to market:', 'They said it would never go viral:', 'Everyone said you need a big budget to', 'The post people said was too weird to make:'],
-    'Philosophy, history, liberal arts': ['History called this crazy, and history was wrong:', 'My seminar laughed when I argued', 'Everyone thought it was impossible that', 'Before it worked, everyone called it a fad:', 'A thinker was mocked for saying', 'The idea from history I\'d have bet on when nobody else did:']
+    '': ['Everyone told me it would never work, but I', 'My friends laughed when I said I\'d', 'Nobody asked me to, but I', 'I got told no, so I', 'The group chat roasted me for', 'People said I was too young to', 'I was the only one who thought', 'It failed the first time, but', 'My teacher called it a waste of time:', 'Everyone said nobody would pay for my', 'My parents still think it\'s a phase:', 'I started this on my own:']
   };
   var ASKS = {
     '': ['When did someone tell you "that will never work," and what did you do next?',
@@ -313,8 +308,8 @@
   function drawStarts(more) {
     var s = document.getElementById('starts'), k = pick.field; s.innerHTML = '';
     if (R === '1') {
-      var pool = STARTS[k] || STARTS[''];
-      if (!more || !s._order || s._k !== k) { s._order = shuffle(pool); s._k = k; ix[1] = 0; } else ix[1] = (ix[1] + 3) % s._order.length;
+      var pool = STARTS[''];   // their own story, the same for every field
+      if (!s._order) { s._order = shuffle(pool); ix[1] = 0; } else if (more) ix[1] = (ix[1] + 3) % s._order.length;
       for (var i = 0; i < 3; i++) { var b = el('button', 'start', s._order[(ix[1] + i) % s._order.length]); b.type = 'button'; s.appendChild(b); }
     } else if (R === '2') {
       var qs = ASKS[''];   // the flyer's own prompt, the same for every field
