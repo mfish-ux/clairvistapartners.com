@@ -75,6 +75,12 @@
   .done p { margin:12px 0 0; color:#2A2D35; }
   .done .copy { display:inline-block; margin-top:16px; font-weight:700; color:var(--blue); }
   body.sent form, body.sent .intro { display:none; }
+  /* only from a flyer: without a flyer's tag the form stays closed (Mel, 11 December: "only those with qr can apply") */
+  .closed { display:none; margin-top:30px; }
+  .closed h2 { margin:0; font:900 28px/1.1 Outfit; }
+  .closed p { margin:12px 0 0; color:#2A2D35; }
+  body.shut form, body.shut .intro { display:none; }
+  body.shut .closed { display:block; }
   body.sent .done { display:block; }
   footer { margin-top:28px; text-align:center; font:400 13px "Space Mono", monospace; color:#9BA0AA; }
 </style>
@@ -171,6 +177,12 @@
     <p class="who">A real person reads every one. Rather write it yourself? Email <a href="mailto:mfish@clairvistapartners.com?subject=Internship">mfish@clairvistapartners.com</a>.</p>
   </form>
 
+  <div class="closed">
+    <p class="kick">Internships</p>
+    <h2>This application opens from our flyer.</h2>
+    <p>Find a Clairvista internship flyer on your campus and scan its code to apply.</p>
+  </div>
+
   <div class="done" id="done">
     <p class="kick">Sent</p>
     <h2>Got it. Mel reads every one himself.</h2>
@@ -187,7 +199,9 @@
   var FIELDS = { engineering:'Engineering', data:'Data science', market:'Real estate, supply chain, econ', marketing:'Marketing', arts:'Philosophy, history, liberal arts' };
   var pick = { field:'', year:'', where:'Hybrid', start:'Now' };   // our defaults, already on
   var from = (/[?&]from=campus-([a-z]+)/i.exec(location.search) || [])[1];
-  if (from && FIELDS[from.toLowerCase()]) pick.field = FIELDS[from.toLowerCase()];
+  var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1 };
+  if (!from || !GATE[from.toLowerCase()]) { document.body.classList.add('shut'); return; }
+  if (FIELDS[from.toLowerCase()]) pick.field = FIELDS[from.toLowerCase()];
 
   // graduation years: this year and the next five, guessed from the year they tap
   var y0 = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0), gy = document.getElementById('gyear');
