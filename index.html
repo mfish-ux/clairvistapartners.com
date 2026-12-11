@@ -34,18 +34,34 @@
 
 <main class="prism">
 
-  <!-- 1. First screen: the words, then the product look -->
+  <!-- 1. First screen: the words and the two ways in, each with its drawing; then the product look, either side's (mockup, 11 December 2026) -->
   <section class="pr-hero wrap" aria-labelledby="pr-h1">
     <div class="pr-words">
       <p class="pr-kick">Prism, by Clairvista</p>
       <h1 id="pr-h1">Where companies with stuff and warehouses with space <b>find each other.</b></h1>
       <span class="pr-rule" aria-hidden="true"></span>
       <p class="pr-sub">We go hunting for demand. <b>Before anyone starts looking.</b></p>
-      <button class="way primary pr-join" type="button" id="pr-join" data-goatcounter-click="home-early-list-top">Join the early list</button>
+      <div class="pr-doors" role="group" aria-label="Two ways in">
+        <a class="pr-door" href="companies.html" data-goatcounter-click="home-door-i-have-stuff">
+          <span class="pr-door-pic"><img src="assets/comic/adu-desknight.webp" alt="Late at night she holds her head in her hand at a desk walled in by cases" width="900" height="502"></span>
+          <span class="pr-door-l">No more nights like this.</span>
+          <span class="way primary">I have stuff</span>
+        </a>
+        <a class="pr-door" href="warehouses.html" data-goatcounter-click="home-door-i-have-space">
+          <span class="pr-door-pic"><img src="assets/comic/adu-inside.webp" alt="The warehouse manager sits alone on a stool in his half-empty warehouse, looking at his phone" width="900" height="502"></span>
+          <span class="pr-door-l">No more waiting by the phone.</span>
+          <span class="way primary">I have space</span>
+        </a>
+      </div>
       <p class="pr-joinnote">No cost to look. Any fee is agreed before we introduce you.</p>
     </div>
 
     <figure class="pr-look">
+      <div class="pr-switch" role="tablist" aria-label="Whose page to look at">
+        <button type="button" role="tab" id="pr-t-w" aria-selected="true" aria-controls="pr-v-w" data-goatcounter-click="home-see-warehouse">What a warehouse sees</button>
+        <button type="button" role="tab" id="pr-t-c" aria-selected="false" aria-controls="pr-v-c" tabindex="-1" data-goatcounter-click="home-see-company">What a company sees</button>
+      </div>
+      <div class="pr-view" id="pr-v-w" role="tabpanel" aria-labelledby="pr-t-w">
       <div class="pr-card" role="img" aria-label="An example Prism page. A food company has confirmed that it needs 1,000 pallet positions from March for three years. A quiet map shows the need as a dashed circle, with your building A fitting all 7 needs and your building B fitting 4 of 7. Below are the fit and the timing, and three small choices: Respond, Ask a question first, and Pass.">
         <div class="pr-head"><b>Confirmed need</b><span class="pr-tag">Example</span></div>
         <p class="pr-sentence">A food company needs 1,000 pallet positions near your building, from March, for three years.</p>
@@ -106,7 +122,26 @@
           <p class="pr-free">Responding is free. If you pass, no one is told.</p>
         </div>
       </div>
-      <figcaption class="pr-cap"><span class="pr-whose">What a warehouse sees.</span> An early look. Prism will change as we build it.</figcaption>
+      </div>
+      <div class="pr-view" id="pr-v-c" role="tabpanel" aria-labelledby="pr-t-c" hidden>
+        <div class="pr-card" role="img" aria-label="An example of the card a company gets from Prism, here a hot sauce company. We think you need space for 1,000 pallets, from March, for three years. Its six lines are the checklist's own. We filled in two: what you store, hot sauce in cases on pallets, and where, near your customers. Four are yours to confirm: about 1,000 pallets; from about March 1, for about 3 years; about 50 orders a day; labeling and returns. Two small choices: That's right, find me the fit, and Something is off. Your name stays hidden from warehouses until you say yes to one.">
+        <div class="pr-who"><img src="assets/card-company.webp" alt=""><div><b>Mild Panic Hot Sauce</b><p class="pr-yn">Your need <span class="pr-tag">Example</span></p></div></div>
+        <p class="pr-sentence">We think you need space for 1,000 pallets, from March, for three years.</p>
+        <ul class="pr-rows">
+          <li><span class="pr-rk">What you store</span><b>Hot sauce, in cases on pallets</b><i>We filled this in</i></li>
+          <li class="yours"><span class="pr-rk">How much</span><b>About 1,000 pallets</b><i>You confirm</i></li>
+          <li class="yours"><span class="pr-rk">When</span><b>From about March 1, for about 3 years</b><i>You confirm</i></li>
+          <li><span class="pr-rk">Where</span><b>Near your customers</b><i>We filled this in</i></li>
+          <li class="yours"><span class="pr-rk">How it moves</span><b>About 50 orders a day</b><i>You confirm</i></li>
+          <li class="yours"><span class="pr-rk">What else</span><b>Labeling and returns</b><i>You confirm</i></li>
+        </ul>
+        <div class="pr-act">
+          <div class="pr-chips"><span>That's right. Find me the fit.</span><span>Something is off</span></div>
+          <p class="pr-free">Your name stays hidden from warehouses until you say yes to one.</p>
+        </div>
+      </div>
+      </div>
+      <figcaption class="pr-cap">An early look. Prism will change as we build it.</figcaption>
     </figure>
   </section>
 
@@ -138,17 +173,28 @@
     </div>
   </section>
 
-  <!-- 3. How it works -->
+  <!-- 3. Who is in the middle (mockup, 11 December 2026): the diner counter, what we do in About's own words, and the person -->
+  <section class="pr-us wrap" aria-labelledby="pr-us-h">
+    <h2 id="pr-us-h" class="pr-h2">We&#39;re the one in the middle <b>who notices.</b></h2>
+    <figure class="pr-pic"><img src="assets/diner-night.webp" alt="Two people at opposite ends of a diner counter, each on a phone; only the cook notices" width="1376" height="768" loading="lazy"></figure>
+    <div class="pr-us-b">
+      <p class="pr-us-line">We read the signs a company gives off before it needs space, <b>and introduce it to the warehouse that can say yes.</b></p>
+      <div class="pr-me"><img src="mel/mel.jpg" alt="Mel Fish" width="360" height="360" loading="lazy"><p><a href="mel/" data-goatcounter-click="home-mel">Mel Fish</a> started Clairvista Partners in Needham, Massachusetts.</p></div>
+      <div class="ways"><button class="way primary" type="button" data-leaflet data-goatcounter-click="home-talk-to-us">Talk to us</button><a class="way" href="https://www.linkedin.com/in/mhfish" target="_blank" rel="noopener" data-goatcounter-click="home-linkedin">linkedin.com/in/mhfish</a></div>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
   <section class="pr-how wrap" aria-labelledby="pr-how-h">
     <h2 id="pr-how-h" class="pr-h2">How it <b>works</b></h2>
     <ol class="tcards">
       <li class="tcard"><figure class="tpic"><img src="assets/his/4-clear-height.webp" alt="A warehouse manager on a rolling ladder, measuring the clear height for a profile" style="object-position:50% 30%"></figure><span class="sn">Step 1</span><h3>Your profile</h3><p>We write it with you. If you have stuff: your date, place, space and budget. If you have space: your building's six facts.</p></li>
-      <li class="tcard"><figure class="tpic"><img src="assets/diner-night.webp" alt="Two people at opposite ends of a diner counter, each on a phone; only the cook notices" style="object-position:50% 40%"></figure><span class="sn">Step 2</span><h3>The match</h3><p>If you have stuff, we find the warehouse that can say yes. If you have space, we spot who will need it.</p></li>
+      <li class="tcard"><figure class="tpic"><img src="assets/comic/adu-speed-dating-prism.webp" alt="A long table of warehouse managers and company people sitting across from each other, a glass prism at its head" style="object-position:50% 60%"></figure><span class="sn">Step 2</span><h3>The match</h3><p>If you have stuff, we find the warehouse that can say yes. If you have space, we spot who will need it.</p></li>
       <li class="tcard"><figure class="tpic"><img src="assets/diner-cook.webp" alt="Both phones down, the two of them smile at each other while the cook pours their coffee" style="object-position:60% 40%"></figure><span class="sn">Step 3</span><h3>The introduction</h3><p>We introduce you and set up the walkthrough.</p></li>
     </ol>
   </section>
 
-  <!-- 4. The close -->
+  <!-- 5. The close -->
   <section class="pr-close wrap" aria-labelledby="pr-close-h">
     <div class="pr-panel">
       <h2 id="pr-close-h">Be first when it <b>opens.</b></h2>
@@ -180,16 +226,28 @@
 <script src="slow.js"></script>
 <script src="menu.js"></script>
 <script>
-// The early list. The top button brings the form into view. The form saves the address with the site's own Send
-// (capture.js), the same way the early list on the other pages does; no email app opens.
+// The example card shows either side's page: a warehouse's or a company's (mockup, 11 December 2026).
 (function(){
-  var join = document.getElementById('pr-join'), panel = document.querySelector('.pr-panel'), f = document.querySelector('.pr-form');
-  var em = f.querySelector('input'), go = f.querySelector('button'), msg = f.querySelector('.pr-msg');
-  join.addEventListener('click', function(){
-    var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    panel.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
-    em.focus({preventScroll: true});
+  var tabs = [].slice.call(document.querySelectorAll('.pr-switch [role="tab"]'));
+  function pick(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(t) });
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true) }
+    });
   });
+})();
+// The early list, at the foot of the page. The form saves the address with the site's own Send (capture.js), the
+// same way the early list on the other pages does; no email app opens.
+(function(){
+  var f = document.querySelector('.pr-form');
+  var em = f.querySelector('input'), go = f.querySelector('button'), msg = f.querySelector('.pr-msg');
   var MAIL = 'prism@clairvistapartners.com';
   f.addEventListener('submit', function(e){
     e.preventDefault();
