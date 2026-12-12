@@ -88,14 +88,19 @@
   .done h2 { margin:0; font:900 28px/1.1 Outfit; }
   .done p { margin:12px 0 0; color:#2A2D35; }
   .done .copy { display:inline-block; margin-top:16px; font-weight:700; color:var(--blue); }
-  body.sent form, body.sent .intro { display:none; }
+  .more { display:none; margin-top:30px; }
+  .more h2 { margin:0; font:900 28px/1.1 Outfit; }
+  .more .lead { margin:10px 0 0; color:#2A2D35; }
+  body.sent #f, body.sent .intro { display:none; }
+  body.sent .more { display:block; }
+  body.finished .more { display:none; }
   /* only from a flyer: without a flyer's tag the form stays closed (Mel, 11 December: "only those with qr can apply") */
   .closed { display:none; margin-top:30px; }
   .closed h2 { margin:0; font:900 28px/1.1 Outfit; }
   .closed p { margin:12px 0 0; color:#2A2D35; }
-  body.shut form, body.shut .intro { display:none; }
+  body.shut form, body.shut .intro { display:none !important; }
   body.shut .closed { display:block; }
-  body.sent .done { display:block; }
+  body.finished .done { display:block; }
   footer { margin-top:28px; text-align:center; font:400 13px "Space Mono", monospace; color:#9BA0AA; }
 </style>
 </head>
@@ -104,11 +109,30 @@
   <a href="/"><img class="logo" src="/assets/logo.png" alt="Clairvista Partners"></a>
 
   <div class="intro">
-    <p class="kick">Immediate need &middot; Part-time internships</p>
-    <h1>No cover letter. No resume. <span>Two minutes.</span></h1>
+    <p class="kick">Part-time internships</p>
+    <h1>Don't apply.<br><span>Introduce yourself.</span></h1>
+    <p class="sub">One sentence, straight to Mel, our founder. No resume, no cover letter, no account.</p>
   </div>
 
   <form id="f" novalidate>
+    <div class="q">
+      <label for="idea">An idea people called dumb or impossible</label>
+      <span class="hint">The plan your friends laughed at. The thing you got talked out of. The fix nobody asked you for.</span>
+      <div class="starts" data-for="idea" id="starts"></div>
+      <textarea id="idea" maxlength="1200" required></textarea>
+    </div>
+    <div class="q"><label for="email">Your email</label><span class="hint">So Mel can write back.</span><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+    <button class="go" type="submit">Send it to Mel</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="who">Rather reach us another way? That counts too. <a href="mailto:mfish@clairvistapartners.com?subject=Hello">mfish@clairvistapartners.com</a></p>
+  </form>
+
+  <form id="more" class="more" novalidate>
+    <p class="kick">Sent</p>
+    <h2>Mel has it.</h2>
+    <p class="lead">He reads these himself. Want to say more? Everything below is optional.</p>
+    <div class="q"><label for="why">Why they were wrong</label><span class="hint">Go on. There's no limit.</span><textarea id="why"></textarea></div>
+    <div class="q"><label for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
     <div class="q">
       <span class="lab">Your field</span>
       <div class="chips" data-q="field">
@@ -119,18 +143,14 @@
         <button type="button" class="chip" data-v="Philosophy, history, liberal arts">Philosophy, history, liberal arts</button>
       </div>
     </div>
-
-    <div class="q"><label for="email">Your email</label><span class="hint">Your school email fills in your school.</span><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
-    <div class="q"><label for="name">Your name</label><input id="name" type="text" autocomplete="name" required></div>
     <div class="q"><label for="school">Your school</label>
-      <input id="school" type="text" list="schools" autocomplete="organization" required>
+      <input id="school" type="text" list="schools" autocomplete="organization">
       <datalist id="schools">
         <option>MIT</option><option>Harvard</option><option>Boston University</option><option>Northeastern</option><option>Boston College</option>
         <option>Tufts</option><option>Babson</option><option>Bentley</option><option>Olin</option><option>Brandeis</option><option>Wellesley</option>
         <option>UMass Boston</option><option>Suffolk</option><option>Emerson</option><option>Wentworth</option><option>WPI</option>
       </datalist>
     </div>
-
     <div class="q">
       <span class="lab">Your year</span>
       <div class="chips" data-q="year">
@@ -141,68 +161,23 @@
         <button type="button" class="chip" data-v="Grad student">Grad student</button>
       </div>
     </div>
-    <div class="q"><label for="grad">You graduate</label><span class="hint">We guessed from your year. Fix it if we're off.</span>
-      <div class="two"><select id="gmonth"><option>May</option><option>December</option><option>August</option></select><select id="gyear"></select></div>
-    </div>
-
-    <div class="q">
-      <span class="lab">How you'd work</span>
-      <div class="chips" data-q="where">
-        <button type="button" class="chip" data-v="In person in Needham">In person in Needham</button>
-        <button type="button" class="chip" data-v="Hybrid">Hybrid</button>
-        <button type="button" class="chip" data-v="Remote">Remote</button>
-      </div>
-    </div>
-    <div class="q">
-      <label for="hrs">Hours a week</label>
-      <div class="hours"><input id="hrs" type="range" min="5" max="40" step="5" value="20"><output id="hrsout">20 hours</output></div>
-    </div>
-    <div class="q">
-      <span class="lab">You can start</span>
-      <div class="chips" data-q="start">
-        <button type="button" class="chip" data-v="Now">Now</button>
-        <button type="button" class="chip" data-v="After finals">After finals</button>
-        <button type="button" class="chip" data-v="This summer">This summer</button>
-      </div>
-    </div>
-
-    <div class="q">
-      <label for="idea">An idea people called dumb or impossible</label>
-      <span class="hint">Yours: something you thought of, tried, or still believe in. Tap a start and finish the sentence.</span>
-      <div class="starts" data-for="idea" id="starts"></div>
-      <textarea id="idea" required></textarea>
-    </div>
-    <div class="q">
-      <label for="why">Why they were wrong</label>
-      <span class="hint">A line or two is plenty. It's finals.</span>
-      <textarea id="why" required></textarea>
-    </div>
-
-    <div class="q">
-      <span class="lab">Something you made</span><span class="hint">Optional. A link to GitHub, a portfolio or a project, if one is handy.</span>
-      <input id="link" aria-label="Something you made" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project">
-      <div class="cv" id="cvbox" hidden>
-        <input id="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*">
-        <label for="cv" class="cvbtn" id="cvlabel">Add your resume</label>
-        <span class="cvname" id="cvname">PDF, Word or a photo of it, up to 8 MB.</span>
-      </div>
-    </div>
-
-    <button class="go" type="submit">Send it to Mel</button>
-    <p class="msg" id="msg" role="status" aria-live="polite"></p>
-    <p class="who">A real person reads every one. Rather write it yourself? Email <a href="mailto:mfish@clairvistapartners.com?subject=Internship">mfish@clairvistapartners.com</a>.</p>
+    <div class="q"><span class="lab">Something you made</span><span class="hint">A link to GitHub, a portfolio or a project, if one is handy.</span>
+      <input id="link" aria-label="Something you made" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project"></div>
+    <button class="go" type="submit">Add it to my introduction</button>
+    <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+    <p class="who"><a href="#" id="skip">That's all for now</a></p>
   </form>
 
   <div class="closed">
     <p class="kick">Internships</p>
-    <h2>This application opens from our flyer.</h2>
-    <p>Find a Clairvista internship flyer on your campus and scan its code to apply.</p>
+    <h2>This page opens from our flyer.</h2>
+    <p>Find a Clairvista card or flyer on your campus and scan its code to introduce yourself.</p>
   </div>
 
   <div class="done" id="done">
-    <p class="kick">Sent</p>
-    <h2>Got it. Mel reads every one himself.</h2>
-    <p>You'll hear back by email. If your idea was good enough to get called dumb, we want to hear the rest of it.</p>
+    <p class="kick">Done</p>
+    <h2>That's your introduction.</h2>
+    <p>You'll hear back by email. If your idea was good enough to get called dumb, Mel will want the rest of the story.</p>
     <a class="copy" id="copy" href="#">Send yourself a copy</a>
   </div>
   <footer>clairvistapartners.com &middot; Needham, Massachusetts</footer>
@@ -223,10 +198,13 @@
     } catch (e) {}
   }
 (function () {
+  // /intern as an introduction, not an application (Mel, 12 December: "i want it to feel like they are introducing
+  // themselves to me njot applying for a job"). Step one is one sentence and an email; step two, all optional, is the
+  // rest: why they were wrong, name, field, school, year, a link. Each step emails Mel and saves to the dashboard.
   var MAIL = 'mfish@clairvistapartners.com';
   var FIELDS = { engineering:'Engineering', data:'Data science', market:'Real estate, supply chain, econ', marketing:'Marketing', arts:'Philosophy, history, liberal arts' };
-  var pick = { field:'', year:'', where:'Hybrid', start:'Now' };   // our defaults, already on
-  // the flyer's tag: campus-<field>, or campus-<field>-<school> for a batch printed for one campus
+  var pick = { field:'', year:'' };
+  // the code's tag: campus-<field>, campus-<field>-<school> for a batch printed for one campus, or campus-general-<card>
   var tag = (/[?&]from=campus-([a-z]+)(?:-([a-z]+))?/i.exec(location.search) || []);
   var from = tag[1] && tag[1].toLowerCase(), at = tag[2] && tag[2].toLowerCase();
   var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1 };
@@ -236,24 +214,11 @@
   var started = false;
   ['input', 'click'].forEach(function (ev) { document.getElementById('f').addEventListener(ev, function () { if (!started) { started = true; seen('intern', src, 'start'); } }); });
   if (FIELDS[from]) pick.field = FIELDS[from];
-  // schools by flyer batch and by email address, so the student types their school only if neither tells us
+  // the school, from the batch a flyer was printed for or from a school email address
   var SCHOOLS = { mit:'MIT', harvard:'Harvard', bu:'Boston University', northeastern:'Northeastern', neu:'Northeastern', bc:'Boston College',
     tufts:'Tufts', babson:'Babson', bentley:'Bentley', olin:'Olin', brandeis:'Brandeis', wellesley:'Wellesley', umb:'UMass Boston',
     suffolk:'Suffolk', emerson:'Emerson', wit:'Wentworth', wentworth:'Wentworth', wpi:'WPI', berklee:'Berklee', simmons:'Simmons', husky:'Northeastern' };
-  var schoolEl = document.getElementById('school'), typedSchool = false;
-  if (at && SCHOOLS[at]) schoolEl.value = SCHOOLS[at];
-  schoolEl.addEventListener('input', function () { typedSchool = true; });
-  document.getElementById('email').addEventListener('input', function (e) {
-    if (typedSchool) return;
-    var m = /@(?:[a-z0-9-]+\.)*?([a-z0-9-]+)\.edu$/i.exec(e.target.value.trim());
-    var s = m && SCHOOLS[m[1].toLowerCase()];
-    if (s) schoolEl.value = s; else if (!at) schoolEl.value = '';
-  });
-
-  // graduation years: this year and the next five, guessed from the year they tap
-  var y0 = new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0), gy = document.getElementById('gyear');
-  for (var i = 0; i < 6; i++) { var o = document.createElement('option'); o.textContent = y0 + i; gy.appendChild(o); }
-  var AHEAD = { 'Senior':0, 'Junior':1, 'Sophomore':2, 'First year':3, 'Grad student':1 };
+  function schoolOf(email) { var m = /@(?:[a-z0-9-]+\.)*?([a-z0-9-]+)\.edu$/i.exec(email); return (m && SCHOOLS[m[1].toLowerCase()]) || (at && SCHOOLS[at]) || ''; }
 
   function paint(q) {
     document.querySelectorAll('[data-q="' + q + '"] .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === pick[q] ? 'true' : 'false'); });
@@ -262,136 +227,82 @@
     var q = g.dataset.q; paint(q);
     g.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      pick[q] = b.dataset.v; paint(q);
-      if (q === 'field') drawStarts();
-      if (q === 'year' && AHEAD[pick.year] != null) gy.value = String(y0 + AHEAD[pick.year]);
+      pick[q] = pick[q] === b.dataset.v ? '' : b.dataset.v; paint(q);
       if (window.cvpAnswer) cvpAnswer('intern-' + q, pick[q]);
-      document.getElementById('msg').textContent = '';
     });
   });
 
-  var hrs = document.getElementById('hrs'), out = document.getElementById('hrsout');
-  hrs.addEventListener('input', function () { out.textContent = hrs.value + (hrs.value === '40' ? '+ hours' : ' hours'); });
-
-  // idea help for the field they picked, three ways to try (Mel, 11 December: "they can be deeper too. maybe add a
-  // button to generate new ideas. do 3 renditions"). ?r=1 starters with a shuffle, ?r=2 one question at a time,
-  // ?r=3 an idea generator ("What if X worked like Y?").
-  var R = (/[?&]r=([123])/.exec(location.search) || [])[1] || '1';   // the first few words of their own story (Mel: "just like the first few words of sentence")
-  var STARTS = {
-    '': ['Everyone told me it would never work, but I', 'My friends laughed when I said I\'d', 'Nobody asked me to, but I', 'I got told no, so I', 'The group chat roasted me for', 'People said I was too young to', 'I was the only one who thought', 'It failed the first time, but', 'My teacher called it a waste of time:', 'Everyone said nobody would pay for my', 'My parents still think it\'s a phase:', 'I started this on my own:']
-  };
-  var ASKS = {
-    '': ['When did someone tell you "that will never work," and what did you do next?',
-      'What did you start on your own that nobody asked you to?',
-      'Which idea of yours got laughed at that you still believe in?',
-      'When did you go ahead anyway after a teacher, coach, boss or parent said no?',
-      'What did you build, sell, organize or fix that people said wasn\'t worth the time?',
-      'What plan did you have that people said was too big for someone your age?',
-      'Which idea of yours did the group chat roast?',
-      'When were you the only one in the room who thought it could work?',
-      'What did you try that failed, that you would try again tomorrow?',
-      'What problem bugged you enough that you did something about it?']
-  };
-  var XS = {
-    '': ['textbooks', 'the campus shuttle', 'dorm move-out', 'internships', 'grocery delivery', 'the dining hall', 'club fundraising', 'used furniture'],
-    'Engineering': ['group projects', 'office hours', 'the campus Wi-Fi', 'package lockers', 'parking', 'sharing lab equipment'],
-    'Data science': ['the dining hall line', 'course registration', 'the gym at 5 PM', 'job postings', 'concert ticket prices', 'restaurant wait times'],
-    'Real estate, supply chain, econ': ['warehouses', 'empty storefronts', 'trucks driving back empty', 'storing your stuff over the summer', 'holiday shipping', 'parking lots at night'],
-    'Marketing': ['a warehouse', 'a boring business-to-business company', 'the campus newspaper', 'a local pizza place', 'LinkedIn posts', 'a forklift'],
-    'Philosophy, history, liberal arts': ['the Socratic method', 'a museum archive', 'debate club', 'old newspapers', 'a library', 'a town hall meeting']
-  };
-  var YS = ['Airbnb', 'Spotify Wrapped', 'a dating app', 'Uber surge pricing', 'a Costco membership', 'Pokémon cards', 'Venmo', 'a Duolingo streak', 'a group chat', 'Shark Tank', 'a thrift store', 'a fantasy football league'];
-  var seen3 = {}, ix = { 1: 0, 2: 0 };
+  // the first few words of their own story, three at a time (Mel: "just like the first few words of sentence")
+  var STARTS = ['Everyone told me it would never work, but I', 'My friends laughed when I said I\'d', 'Nobody asked me to, but I', 'I got told no, so I', 'The group chat roasted me for', 'People said I was too young to', 'I was the only one who thought', 'It failed the first time, but', 'My teacher called it a waste of time:', 'Everyone said nobody would pay for my', 'My parents still think it\'s a phase:', 'I started this on my own:'];
+  var order = null, ix = 0;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function put(text) { var box = document.getElementById('idea'); box.value = /\n$/.test(text) ? text : text + ' '; box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function drawStarts(more) {
-    var s = document.getElementById('starts'), k = pick.field; s.innerHTML = '';
-    if (R === '1') {
-      var pool = STARTS[''];   // their own story, the same for every field
-      if (!s._order) { s._order = shuffle(pool); ix[1] = 0; } else if (more) ix[1] = (ix[1] + 3) % s._order.length;
-      for (var i = 0; i < 3; i++) { var b = el('button', 'start', s._order[(ix[1] + i) % s._order.length]); b.type = 'button'; s.appendChild(b); }
-    } else if (R === '2') {
-      var qs = ASKS[''];   // the flyer's own prompt, the same for every field
-      if (!s._order || s._k !== 'all') { s._order = shuffle(qs); s._k = 'all'; ix[2] = 0; } else if (more) ix[2] = (ix[2] + 1) % s._order.length;
-      var card = el('div', 'ask'), q = el('p', 'ask-q', s._order[ix[2]]), use = el('button', 'start use', 'Answer this one'); use.type = 'button'; use.dataset.text = s._order[ix[2]];
-      card.appendChild(q); card.appendChild(use); s.appendChild(card);
-    } else {
-      var xs = XS[k] || XS[''], x, y, tries = 0;
-      do { x = xs[Math.floor(Math.random() * xs.length)]; y = YS[Math.floor(Math.random() * YS.length)]; tries++; } while (seen3[x + y] && tries < 30);
-      seen3[x + y] = 1;
-      var line = 'What if ' + x + ' worked like ' + y + '?';
-      var card3 = el('div', 'ask'), q3 = el('p', 'ask-q', line), use3 = el('button', 'start use', 'Run with this one'); use3.type = 'button'; use3.dataset.text = line;
-      card3.appendChild(q3); card3.appendChild(use3); s.appendChild(card3);
-    }
-    var again = el('button', 'again', R === '1' ? 'Show me different ones' : R === '2' ? 'Ask me another' : 'Spin again'); again.type = 'button'; again.dataset.again = '1'; s.appendChild(again);
+    var s = document.getElementById('starts'); s.innerHTML = '';
+    if (!order) order = shuffle(STARTS); else if (more) ix = (ix + 3) % order.length;
+    for (var i = 0; i < 3; i++) { var b = el('button', 'start', order[(ix + i) % order.length]); b.type = 'button'; s.appendChild(b); }
+    var again = el('button', 'again', 'Show me different ones'); again.type = 'button'; again.dataset.again = '1'; s.appendChild(again);
   }
   drawStarts();
-  document.querySelectorAll('.starts').forEach(function (s) {
-    var box = document.getElementById(s.dataset.for);
-    s.addEventListener('click', function (e) {
-      if (e.target.closest('[data-again]')) { drawStarts(true); return; }
-      var b = e.target.closest('.start'); if (!b) return;
-      put(b.dataset.text ? b.dataset.text + '\n' : b.textContent);
-    });
+  document.getElementById('starts').addEventListener('click', function (e) {
+    if (e.target.closest('[data-again]')) { drawStarts(true); return; }
+    var b = e.target.closest('.start'); if (!b) return;
+    var box = document.getElementById('idea'); box.value = b.textContent + ' '; box.focus(); box.setSelectionRange(box.value.length, box.value.length);
   });
 
   var $ = function (id) { return document.getElementById(id).value.trim(); };
-  // the resume: stored on our own server (FILES), and only the link travels with the application
-  var FILES = window.CVP_FILES || '', cvUrl = '', cvFile = null;
-  // no resume during finals (Mel, 11 December: "get rid of the resume requirement"); the upload stays built, hidden
-  document.getElementById('cv').addEventListener('change', function (e) {
-    var f = e.target.files[0], nm = document.getElementById('cvname'), lb = document.getElementById('cvlabel');
-    cvFile = null; cvUrl = '';
-    if (!f) return;
-    if (f.size > 8 * 1024 * 1024) { nm.textContent = 'That file is over 8 MB. Try a PDF, or a smaller photo.'; e.target.value = ''; return; }
-    cvFile = f; nm.textContent = f.name; lb.textContent = 'Change resume';
-  });
-  function upload() {
-    if (!cvFile || !FILES || cvUrl) return Promise.resolve(true);
-    return fetch(FILES + '/upload', { method:'POST', body:cvFile, headers:{ 'Content-Type': cvFile.type || 'application/octet-stream', 'X-File-Name': encodeURIComponent(cvFile.name) } })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.url) { cvUrl = j.url; return true; } return false; }, function () { return false; });
-  }
-  // an email to Mel for each application (FILES/notify), sent after it is saved
+  var FILES = window.CVP_FILES || '', NL = String.fromCharCode(10);
   function notify(subject, body, replyTo) {
     if (!FILES) return;
     try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:src }) }); } catch (e) {}
   }
+  function lines(a) { a = a.filter(function (l) { return l != null; }); return a.filter(function (l, i, all) { return l !== '' || (i > 0 && all[i - 1] !== ''); }).join(NL); }
+  var email = '', school = '', copyBody = '';
+
+  // step one: the sentence and an email
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    var msg = document.getElementById('msg'), miss = null;
-    if (!pick.field) miss = ['Pick your field.', null];
-    else if (!$('name')) miss = ['Add your name.', 'name'];
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email'))) miss = ['Add an email we can write back to.', 'email'];
-    else if (!$('school')) miss = ['Add your school.', 'school'];
-    else if (!pick.year) miss = ['Pick your year.', null];
-    else if (!$('idea')) miss = ['Tell us the idea. One line is fine.', 'idea'];
-    else if (!$('why')) miss = ['Tell us why they were wrong.', 'why'];
-    if (miss) { msg.textContent = miss[0]; if (miss[1]) document.getElementById(miss[1]).focus(); return; }
-
-    var go = document.querySelector('.go'); go.disabled = true; msg.textContent = cvFile && !cvUrl ? 'Uploading your resume…' : '';
-    upload().then(function (upOk) {
-      if (!upOk) { go.disabled = false; msg.textContent = 'Your resume did not upload. Try again, or remove it and send without it.'; return; }
-    var NL = String.fromCharCode(10);
-    var body = [
-      'Name: ' + $('name'), 'Email: ' + $('email'), 'School: ' + $('school'), 'Field: ' + pick.field,
-      'Year: ' + pick.year, 'Graduates: ' + document.getElementById('gmonth').value + ' ' + gy.value,
-      'Works: ' + pick.where, 'Hours a week: ' + hrs.value, 'Can start: ' + pick.start,
-      $('link') ? 'Link: ' + $('link') : '', cvUrl ? 'Resume: ' + cvUrl : '', '',
-      'An idea people called dumb or impossible:', $('idea'), '', 'Why they were wrong:', $('why')
-    ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i > 0); }).join(NL);
-    var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Internship: ' + pick.field + ', ' + $('school')) + '&body=' + encodeURIComponent(body);
+    var msg = document.getElementById('msg');
+    if (!$('idea')) { msg.textContent = 'Tell us the idea. One sentence is fine.'; document.getElementById('idea').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email'))) { msg.textContent = 'Add an email Mel can write back to.'; document.getElementById('email').focus(); return; }
+    email = $('email'); school = schoolOf(email);
+    var body = lines(['Step: intro', 'Email: ' + email, school ? 'School: ' + school : null, '', 'An idea people called dumb or impossible:', $('idea')]);
+    copyBody = body;
+    var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Introduction' + (school ? ', ' + school : '')) + '&body=' + encodeURIComponent(body);
+    var go = e.target.querySelector('.go'); go.disabled = true; msg.textContent = '';
     (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
       go.disabled = false;
       if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
-      document.getElementById('copy').href = url.replace('mailto:' + MAIL, 'mailto:' + encodeURIComponent($('email')));
-      notify('Internship: ' + pick.field + ', ' + $('school') + ', ' + $('name'), body, $('email'));
+      notify('Introduction', body, email);
       seen('intern', src, 'sent');
+      if (school) document.getElementById('school').value = school;
+      paint('field');
       document.body.classList.add('sent'); window.scrollTo(0, 0);
     });
+  });
+
+  // step two, all optional: the rest, as one more email that fills in the same introduction
+  function finish() {
+    document.getElementById('copy').href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('My introduction to Clairvista') + '&body=' + encodeURIComponent(copyBody);
+    document.body.classList.add('finished'); window.scrollTo(0, 0);
+  }
+  document.getElementById('skip').addEventListener('click', function (e) { e.preventDefault(); finish(); });
+  document.getElementById('more').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!$('why') && !$('name') && !pick.field && !pick.year && !$('link') && $('school') === school) { finish(); return; }
+    var body = lines(['Step: more', $('name') ? 'Name: ' + $('name') : null, 'Email: ' + email, $('school') ? 'School: ' + $('school') : null,
+      pick.field ? 'Field: ' + pick.field : null, pick.year ? 'Year: ' + pick.year : null, $('link') ? 'Link: ' + $('link') : null, '',
+      'An idea people called dumb or impossible:', $('idea'), '', $('why') ? 'Why they were wrong:' : null, $('why') || null]);
+    copyBody = body;
+    var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Introduction, continued' + ($('name') ? ', ' + $('name') : '')) + '&body=' + encodeURIComponent(body);
+    var go = e.target.querySelector('.go'), msg = document.getElementById('msg2'); go.disabled = true; msg.textContent = '';
+    (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
+      go.disabled = false;
+      if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
+      notify('Introduction, continued', body, email);
+      finish();
     });
   });
 })();
-</script>
-</body>
+</script></body>
 </html>
