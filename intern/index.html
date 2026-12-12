@@ -330,7 +330,7 @@
     e.preventDefault(); try { localStorage.removeItem('cvp-intro'); } catch (x) {}
     document.body.classList.remove('sent', 'finished'); document.getElementById('f').reset(); window.scrollTo(0, 0);
   });
-  if (mine()) document.body.classList.add('sent', 'finished');
+  if (mine() || location.hash === '#done') document.body.classList.add('sent', 'finished');   // #done shows the closing screen, for review
 
   // step two, all optional: the rest, as one more email that fills in the same introduction
   function finish() {
