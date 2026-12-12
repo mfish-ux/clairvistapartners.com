@@ -131,7 +131,7 @@
       <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" maxlength="1200" required></textarea>
     </div>
-    <div class="q"><label for="email">Your email or phone</label><span class="hint">So Mel can respond.</span><input id="email" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>
+    <div class="q"><label for="email">Your email or phone</label><span class="hint">So Mel, our founder, can respond.</span><input id="email" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>
     <button class="go" type="submit">Send it to Mel</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <p class="who">Rather reach us another way? That counts too. <a href="mailto:mfish@clairvistapartners.com?subject=Hello">mfish@clairvistapartners.com</a></p>
@@ -141,7 +141,6 @@
     <p class="kick">Sent</p>
     <h2>Mel has it.</h2>
     <p class="lead">He reads these himself. Want to say more? Everything below is optional.</p>
-    <div class="q"><label for="why">Why they were wrong</label><span class="hint">Go on. There's no limit.</span><textarea id="why"></textarea></div>
     <div class="q"><label for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
     <div class="q">
       <span class="lab">Your field</span>
@@ -173,6 +172,7 @@
     </div>
     <div class="q"><span class="lab">Something you made</span><span class="hint">A link to GitHub, a portfolio or a project, if one is handy.</span>
       <input id="link" aria-label="Something you made" type="url" inputmode="url" autocomplete="url" placeholder="GitHub, a portfolio, a project"></div>
+    <div class="q"><label for="why">Why the doubters were wrong</label><span class="hint">Go on. There's no limit.</span><textarea id="why"></textarea></div>
     <button class="go" type="submit">Add it to my introduction</button>
     <p class="msg" id="msg2" role="status" aria-live="polite"></p>
     <p class="who"><a href="#" id="skip">That's all for now</a></p>
@@ -257,7 +257,7 @@
     var s = document.getElementById('starts'); s.innerHTML = '';
     if (!order) order = shuffle(STARTS); else if (more) ix = (ix + 3) % order.length;
     for (var i = 0; i < 3; i++) { var b = el('button', 'start', order[(ix + i) % order.length]); b.type = 'button'; s.appendChild(b); }
-    var again = el('button', 'again', 'Show me different ones'); again.type = 'button'; again.dataset.again = '1'; s.appendChild(again);
+    var again = el('button', 'again', 'More starters'); again.type = 'button'; again.dataset.again = '1'; s.appendChild(again);
   }
   drawStarts();
   document.getElementById('starts').addEventListener('click', function (e) {
