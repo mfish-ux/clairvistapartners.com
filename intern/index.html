@@ -231,6 +231,47 @@
   seen('intern', src, 'scan');
   // remembered on this phone, so a later visit to the website or a tap through to LinkedIn counts toward this card
   try { localStorage.setItem('cvp-card', src); } catch (e) {}
+  // what this visit did, for the Scans view on Mel's campaigns page (Mel, 12 December: "how many engaged but didnt
+  // apply, what they filled out or looked at"). The names of the boxes and buttons used, how long, how far down, how
+  // fast the page loaded and the kind of phone; never what was typed, only how many characters. Sent when the page is
+  // put away; the team's own devices and test browsers send nothing.
+  var R = { shown: Date.now(), ms: 0, scroll: 0, did: [], last: '', errs: 0 }, visitNo = 1;
+  try { visitNo = (Number(localStorage.getItem('cvp-visits')) || 0) + 1; localStorage.setItem('cvp-visits', String(visitNo)); } catch (e) {}
+  function did(x) { if (R.did.indexOf(x) < 0) R.did.push(x); }
+  function depth() { var d = document.documentElement, p = Math.round(100 * (window.scrollY + window.innerHeight) / Math.max(1, d.scrollHeight)); if (p > R.scroll) R.scroll = Math.min(100, p); }
+  depth(); window.addEventListener('scroll', depth, { passive: true });
+  var BOXES = { idea:'idea', email:'contact', name:'name', school:'school', link:'link', why:'why' };
+  document.addEventListener('focusin', function (e) { if (e.target && BOXES[e.target.id]) R.last = e.target.id; });
+  document.addEventListener('input', function (e) { if (e.target && BOXES[e.target.id]) did(BOXES[e.target.id]); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button, a') : null; if (!t) return;
+    if (t.dataset.again) did('more-starters'); else if (t.classList.contains('start')) did('starter');
+    else if (t.classList.contains('go')) did(t.closest('#more') ? 'add-tap' : 'send-tap');
+    else if (t.classList.contains('chip')) did(t.closest('[data-q]').dataset.q);
+    else if (t.id === 'skip') did('skip'); else if (t.id === 'remind') did('remind'); else if (t.id === 'draft') did('email-mel');
+    else if (/\.vcf$/.test(t.getAttribute('href') || '')) did('save-contact'); else if (/linkedin\.com/.test(t.href || '')) did('linkedin');
+    else if (t.getAttribute('href') === '/') did('see-site'); else if (/^mailto:/.test(t.getAttribute('href') || '') && t.closest('#f')) did('email-instead');
+  }, true);
+  window.addEventListener('error', function () { R.errs++; });
+  function loadMs() { try { var n = performance.getEntriesByType('navigation')[0]; return Math.round((n && (n.loadEventEnd || n.domContentLoadedEventEnd)) || 0); } catch (e) { return 0; } }
+  var UA = navigator.userAgent;
+  var DEV = /iPhone/.test(UA) ? 'iPhone' : /iPad/.test(UA) ? 'iPad' : /Android/.test(UA) ? 'Android' : /Macintosh/.test(UA) ? 'Mac' : /Windows/.test(UA) ? 'Windows' : 'other';
+  var APP = /Instagram/.test(UA) ? 'Instagram' : /FBAN|FBAV/.test(UA) ? 'Facebook' : /LinkedInApp/.test(UA) ? 'LinkedIn' : /Snapchat/.test(UA) ? 'Snapchat' : /GSA\//.test(UA) ? 'Google app' : '';
+  function report() {
+    try {
+      if (navigator.webdriver || localStorage.getItem('cvp-team') === '1' || /^(localhost|127\.)/.test(location.hostname)) return;
+      var v = localStorage.getItem('cvp-scan-id'); if (!v) return;
+      var b = document.body.classList, box = document.getElementById('why');
+      var body = JSON.stringify({ v: v, n: visitNo, src: src, ms: R.ms, load: loadMs(), scroll: R.scroll, did: R.did, last: R.last,
+        idea: document.getElementById('idea').value.length, why: box ? box.value.length : 0, errs: R.errs, dev: DEV, app: APP,
+        stage: b.contains('finished') ? 'done' : b.contains('sent') ? 'more' : 'form' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('https://apply.clairvistapartners.com/visit', body)))
+        fetch('https://apply.clairvistapartners.com/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body });
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { R.ms += Date.now() - R.shown; report(); } else R.shown = Date.now();
+  });
   var started = false;
   ['input', 'click'].forEach(function (ev) { document.getElementById('f').addEventListener(ev, function () { if (!started) { started = true; seen('intern', src, 'start'); } }); });
   if (FIELDS[from]) pick.field = FIELDS[from];
@@ -283,9 +324,9 @@
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = document.getElementById('msg');
-    if (!$('idea')) { msg.textContent = 'Tell us the idea. One sentence is fine.'; document.getElementById('idea').focus(); return; }
+    if (!$('idea')) { did('needed-idea'); msg.textContent = 'Tell us the idea. One sentence is fine.'; document.getElementById('idea').focus(); return; }
     var c = $('email'), isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c), isPhone = !isMail && /^[+()\d\s.-]{7,}$/.test(c) && c.replace(/\D/g, '').length >= 10;
-    if (!isMail && !isPhone) { msg.textContent = 'Add an email or a phone number so Mel can respond.'; document.getElementById('email').focus(); return; }
+    if (!isMail && !isPhone) { did('needed-contact'); msg.textContent = 'Add an email or a phone number so Mel can respond.'; document.getElementById('email').focus(); return; }
     email = isMail ? c : ''; phone = isPhone ? c : ''; school = email ? schoolOf(email) : (at && SCHOOLS[at]) || '';
     var body = lines(['Step: intro', email ? 'Email: ' + email : 'Phone: ' + phone, school ? 'School: ' + school : null, '', 'An idea people called dumb or impossible:', $('idea')]);
     copyBody = body;
@@ -293,9 +334,9 @@
     var go = e.target.querySelector('.go'); go.disabled = true; msg.textContent = '';
     (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
       go.disabled = false;
-      if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
+      if (!ok) { did('send-failed'); msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
       notify('Introduction', body, email || undefined);
-      seen('intern', src, 'sent');
+      seen('intern', src, 'sent'); did('sent');
       if (school) document.getElementById('school').value = school;
       paint('field');
       keep({ email: email, phone: phone, idea: $('idea'), body: copyBody, t: Date.now(), step: 1 });
