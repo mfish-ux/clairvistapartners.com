@@ -66,6 +66,19 @@
   if(visitStart && !skip && !preview){ try{ fetch('https://apply.clairvistapartners.com/seen', {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
     body:JSON.stringify({page:'site', from:cut(String(page).toLowerCase().replace(/[^a-z0-9-]/g,'-'), 40) || 'index', step:'visit', v:visitId})}) }catch(e){} }
 
+  // ---- after a card or flyer: a student who scanned one and then opens another page of the website, or taps through to
+  // Mel's LinkedIn from anywhere on the site, counts once toward that card (Mel, 12 December: "track if a student visits
+  // our website or linkedin"). The phone's random scan ID only, as on the scan itself; the worker counts each phone once.
+  function tally(body){ if(skip || preview) return; try{ fetch('https://apply.clairvistapartners.com/seen', {method:'POST', keepalive:true,
+    headers:{'Content-Type':'text/plain'}, body:JSON.stringify(body)}) }catch(e){} }
+  var card = get(localStorage, 'cvp-card'), scanId = get(localStorage, 'cvp-scan-id');
+  if(card && scanId && page !== 'intern') tally({page:'intern', from:card, step:'site', v:scanId});
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('a[href*="linkedin.com"]'); if(!a) return;
+    var c = get(localStorage, 'cvp-card'), s = get(localStorage, 'cvp-scan-id');
+    tally(c && s ? {page:'intern', from:c, step:'linkedin', v:s} : {page:'site', from:cut(String(page).toLowerCase().replace(/[^a-z0-9-]/g,'-'), 40) || 'index', step:'linkedin', v:visitId});
+  }, true);
+
   // ---- once a day per device, and the date it was last here (accepted only; declined visitors count once per tab)
   var newToday, returning = false, prevDay = null;
   if(full){
