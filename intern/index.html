@@ -102,12 +102,15 @@
   body.shut form, body.shut .intro { display:none !important; }
   body.shut .closed { display:block; }
   body.finished .done { display:block; }
-  .sect { margin:28px 0 0; font:700 12px "Space Mono", monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
-  .links { margin-top:10px; border-top:1px solid var(--line); }
-  .links a { display:block; padding:13px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
-  .links a b { display:block; font:800 17px/1.25 Outfit; }
-  .links a b::after { content:' \2192'; color:var(--blue); }
-  .links a span { display:block; margin-top:2px; font:400 14px/1.35 Outfit; color:var(--muted); }
+  .tick { width:56px; height:56px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; box-shadow:4px 4px 0 var(--ink); }
+  .tick svg { width:30px; height:30px; }
+  .done h2 { margin-top:18px; }
+  .done h2 span { color:var(--blue); }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .tiles a { display:flex; flex-direction:column; gap:10px; padding:16px 14px; border:1.5px solid #C9CDD6; border-radius:14px; color:var(--ink); text-decoration:none; background:#fff; }
+  .tiles a:active { background:var(--soft); border-color:var(--blue); }
+  .tiles svg { width:26px; height:26px; fill:none; stroke:var(--blue); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .tiles b { font:800 16px/1.2 Outfit; }
   footer { margin-top:28px; text-align:center; font:400 13px "Space Mono", monospace; color:#9BA0AA; }
 </style>
 </head>
@@ -128,7 +131,7 @@
       <div class="starts" data-for="idea" id="starts"></div>
       <textarea id="idea" maxlength="1200" required></textarea>
     </div>
-    <div class="q"><label for="email">Your email</label><span class="hint">So Mel can write back.</span><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="q"><label for="email">Your email or phone</label><span class="hint">So Mel can respond.</span><input id="email" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>
     <button class="go" type="submit">Send it to Mel</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <p class="who">Rather reach us another way? That counts too. <a href="mailto:mfish@clairvistapartners.com?subject=Hello">mfish@clairvistapartners.com</a></p>
@@ -182,25 +185,16 @@
   </div>
 
   <div class="done" id="done">
-    <p class="kick">Done</p>
-    <h2>That's your introduction.</h2>
-    <p>Mel reads these himself and writes back by email. This page stays here: open the same code again and you'll land back on it.</p>
-
-    <p class="sect">Reach Mel your way</p>
-    <div class="links">
-      <a href="/mel/mel-fish.vcf"><b>Save Mel's contact</b><span>Phone, email, website and LinkedIn</span></a>
-      <a href="mailto:mfish@clairvistapartners.com?subject=Hello%20from%20a%20Clairvista%20card"><b>Email Mel</b><span>mfish@clairvistapartners.com</span></a>
-      <a href="https://www.linkedin.com/in/mhfish" target="_blank" rel="noopener"><b>Mel on LinkedIn</b><span>linkedin.com/in/mhfish</span></a>
-      <a href="/"><b>See what we're building</b><span>clairvistapartners.com</span></a>
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Done. <span id="cheer">Now go ace that final.</span></h2>
+    <p>Mel reads every one himself. Keep him close:</p>
+    <div class="tiles">
+      <a href="/mel/mel-fish.vcf"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16.2c.7-1.6 1.8-2.3 3.2-2.3s2.5.7 3.2 2.3M14.5 10h4M14.5 13.5h3"/></svg><b>Save his contact</b></a>
+      <a href="#" id="remind"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>Remind me in a week</b></a>
+      <a href="#" id="draft"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg><b>Email Mel</b></a>
+      <a href="https://www.linkedin.com/in/mhfish" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.7 1.1-2.7 2.5-2.7s2.4.9 2.4 2.7v3.5"/></svg><b>Mel on LinkedIn</b></a>
     </div>
-
-    <p class="sect">Keep it moving</p>
-    <div class="links">
-      <a href="#" id="remind"><b>Remind me to follow up</b><span>Adds a note to your calendar a week from today</span></a>
-      <a href="#" id="draft"><b>Start a follow-up email</b><span>Opens your email with a draft to Mel. Save it for later, or send it now.</span></a>
-      <a href="#" id="copy"><b>Send yourself a copy</b><span>What you sent, in your own inbox</span></a>
-    </div>
-    <p class="who"><a href="#" id="again">Introduce yourself again</a></p>
+    <p class="who"><a href="/">See what we're building</a> &middot; <a href="#" id="again">Start over</a></p>
   </div>
   <footer>clairvistapartners.com &middot; Needham, Massachusetts</footer>
 </main>
@@ -279,27 +273,28 @@
     try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:src }) }); } catch (e) {}
   }
   function lines(a) { a = a.filter(function (l) { return l != null; }); return a.filter(function (l, i, all) { return l !== '' || (i > 0 && all[i - 1] !== ''); }).join(NL); }
-  var email = '', school = '', copyBody = '';
+  var email = '', phone = '', school = '', copyBody = '';
 
   // step one: the sentence and an email
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = document.getElementById('msg');
     if (!$('idea')) { msg.textContent = 'Tell us the idea. One sentence is fine.'; document.getElementById('idea').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email'))) { msg.textContent = 'Add an email Mel can write back to.'; document.getElementById('email').focus(); return; }
-    email = $('email'); school = schoolOf(email);
-    var body = lines(['Step: intro', 'Email: ' + email, school ? 'School: ' + school : null, '', 'An idea people called dumb or impossible:', $('idea')]);
+    var c = $('email'), isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c), isPhone = !isMail && /^[+()\d\s.-]{7,}$/.test(c) && c.replace(/\D/g, '').length >= 10;
+    if (!isMail && !isPhone) { msg.textContent = 'Add an email or a phone number so Mel can respond.'; document.getElementById('email').focus(); return; }
+    email = isMail ? c : ''; phone = isPhone ? c : ''; school = email ? schoolOf(email) : (at && SCHOOLS[at]) || '';
+    var body = lines(['Step: intro', email ? 'Email: ' + email : 'Phone: ' + phone, school ? 'School: ' + school : null, '', 'An idea people called dumb or impossible:', $('idea')]);
     copyBody = body;
     var url = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Introduction' + (school ? ', ' + school : '')) + '&body=' + encodeURIComponent(body);
     var go = e.target.querySelector('.go'); go.disabled = true; msg.textContent = '';
     (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
       go.disabled = false;
       if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
-      notify('Introduction', body, email);
+      notify('Introduction', body, email || undefined);
       seen('intern', src, 'sent');
       if (school) document.getElementById('school').value = school;
       paint('field');
-      keep({ email: email, idea: $('idea'), body: copyBody, t: Date.now(), step: 1 });
+      keep({ email: email, phone: phone, idea: $('idea'), body: copyBody, t: Date.now(), step: 1 });
       document.body.classList.add('sent'); window.scrollTo(0, 0);
     });
   });
@@ -328,11 +323,9 @@
     var m = mine() || {};
     location.href = MAILTO + '?subject=' + encodeURIComponent('Following up on my introduction') + '&body=' + encodeURIComponent('Hi Mel,' + NL + NL + 'I introduced myself through one of your cards' + (m.idea ? '. My idea was: ' + m.idea : '.') + NL + NL);
   });
-  document.getElementById('copy').addEventListener('click', function (e) {
-    e.preventDefault();
-    var m = mine() || {};
-    location.href = 'mailto:' + encodeURIComponent(m.email || '') + '?subject=' + encodeURIComponent('My introduction to Clairvista') + '&body=' + encodeURIComponent(m.body || '');
-  });
+  // finals talk only during finals season (December and early May); otherwise a plain thanks
+  var mo = new Date().getMonth(), dd = new Date().getDate();
+  if (!((mo === 11 && dd <= 22) || (mo === 4 && dd <= 20))) document.getElementById('cheer').textContent = 'Thanks for saying hello.';
   document.getElementById('again').addEventListener('click', function (e) {
     e.preventDefault(); try { localStorage.removeItem('cvp-intro'); } catch (x) {}
     document.body.classList.remove('sent', 'finished'); document.getElementById('f').reset(); window.scrollTo(0, 0);
@@ -341,14 +334,14 @@
 
   // step two, all optional: the rest, as one more email that fills in the same introduction
   function finish() {
-    keep({ email: email, idea: $('idea'), body: copyBody, t: Date.now() });
+    keep({ email: email, phone: phone, idea: $('idea'), body: copyBody, t: Date.now() });
     document.body.classList.add('finished'); window.scrollTo(0, 0);
   }
   document.getElementById('skip').addEventListener('click', function (e) { e.preventDefault(); finish(); });
   document.getElementById('more').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!$('why') && !$('name') && !pick.field && !pick.year && !$('link') && $('school') === school) { finish(); return; }
-    var body = lines(['Step: more', $('name') ? 'Name: ' + $('name') : null, 'Email: ' + email, $('school') ? 'School: ' + $('school') : null,
+    var body = lines(['Step: more', $('name') ? 'Name: ' + $('name') : null, email ? 'Email: ' + email : 'Phone: ' + phone, $('school') ? 'School: ' + $('school') : null,
       pick.field ? 'Field: ' + pick.field : null, pick.year ? 'Year: ' + pick.year : null, $('link') ? 'Link: ' + $('link') : null, '',
       'An idea people called dumb or impossible:', $('idea'), '', $('why') ? 'Why they were wrong:' : null, $('why') || null]);
     copyBody = body;
@@ -357,7 +350,7 @@
     (window.cvpSend ? cvpSend(url) : Promise.resolve(false)).then(function (ok) {
       go.disabled = false;
       if (!ok) { msg.innerHTML = 'That did not go through. Try again, or <a href="' + url + '">send it from your email</a>.'; return; }
-      notify('Introduction, continued', body, email);
+      notify('Introduction, continued', body, email || undefined);
       finish();
     });
   });
