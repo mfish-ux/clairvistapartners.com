@@ -203,14 +203,14 @@
 <script>
   // QR scans: the page reports scanned, started and applied to apply.clairvistapartners.com/seen, which counts each
   // phone once per step and pushes the count to Mel's phone. A random id, never a name; the team's own devices skip it.
-  function seen(page, from, step) {
+  function seen(page, from, step, after) {
     try {
       if (navigator.webdriver || localStorage.getItem('cvp-team') === '1') return;
       var v = localStorage.getItem('cvp-scan-id');
       if (!v) { v = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem('cvp-scan-id', v); }
       if (/^(localhost|127\.)/.test(location.hostname)) return;
       fetch('https://apply.clairvistapartners.com/seen', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ page: page, from: from, step: step, v: v }) });
+        body: JSON.stringify({ page: page, from: from, step: step, v: v, after: after || 0 }) });
     } catch (e) {}
   }
 (function () {
@@ -235,7 +235,9 @@
   // apply, what they filled out or looked at"). The names of the boxes and buttons used, how long, how far down, how
   // fast the page loaded and the kind of phone; never what was typed, only how many characters. Sent when the page is
   // put away; the team's own devices and test browsers send nothing.
-  var R = { shown: Date.now(), ms: 0, scroll: 0, did: [], last: '', errs: 0 }, visitNo = 1;
+  // It also counts how many times the page came back on screen after two minutes or more away, and reports each return
+  // with how long after first opening it (Mel, 12 December: "add the came back tracking").
+  var R = { shown: Date.now(), opened: Date.now(), hid: 0, looks: 1, ms: 0, scroll: 0, did: [], last: '', errs: 0 }, visitNo = 1;
   try { visitNo = (Number(localStorage.getItem('cvp-visits')) || 0) + 1; localStorage.setItem('cvp-visits', String(visitNo)); } catch (e) {}
   function did(x) { if (R.did.indexOf(x) < 0) R.did.push(x); }
   function depth() { var d = document.documentElement, p = Math.round(100 * (window.scrollY + window.innerHeight) / Math.max(1, d.scrollHeight)); if (p > R.scroll) R.scroll = Math.min(100, p); }
@@ -264,13 +266,17 @@
       var b = document.body.classList, box = document.getElementById('why');
       var body = JSON.stringify({ v: v, n: visitNo, src: src, ms: R.ms, load: loadMs(), scroll: R.scroll, did: R.did, last: R.last,
         idea: document.getElementById('idea').value.length, why: box ? box.value.length : 0, errs: R.errs, dev: DEV, app: APP,
-        stage: b.contains('finished') ? 'done' : b.contains('sent') ? 'more' : 'form' });
+        stage: b.contains('finished') ? 'done' : b.contains('sent') ? 'more' : 'form', looks: R.looks, span: (R.hid || Date.now()) - R.opened });
       if (!(navigator.sendBeacon && navigator.sendBeacon('https://apply.clairvistapartners.com/visit', body)))
         fetch('https://apply.clairvistapartners.com/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body });
     } catch (e) {}
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') { R.ms += Date.now() - R.shown; report(); } else R.shown = Date.now();
+    var now = Date.now();
+    if (document.visibilityState === 'hidden') { R.ms += now - R.shown; R.hid = now; report(); return; }
+    R.shown = now;
+    // back after two minutes or more: someone who kept the page and returned to it, not a quick look at another app
+    if (R.hid && now - R.hid >= 120000) { R.looks++; seen('intern', src, 'back', now - R.opened); }
   });
   var started = false;
   ['input', 'click'].forEach(function (ev) { document.getElementById('f').addEventListener(ev, function () { if (!started) { started = true; seen('intern', src, 'start'); } }); });
