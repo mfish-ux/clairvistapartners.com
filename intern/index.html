@@ -111,6 +111,10 @@
   .tiles a:active { background:var(--soft); border-color:var(--blue); }
   .tiles svg { width:26px; height:26px; fill:none; stroke:var(--blue); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .tiles b { font:800 16px/1.2 Outfit; }
+  /* Pass it to a friend (Mel, 15 December 2026): the same tile, across both columns, its words beside the icon */
+  .tiles .wide { grid-column:1 / -1; flex-direction:row; align-items:center; gap:14px; }
+  .tiles .wide svg { flex:none; }
+  .tiles .wide span { display:block; margin-top:3px; font-size:14.5px; line-height:1.35; color:var(--muted); }
   footer { margin-top:28px; text-align:center; font:400 13px "Space Mono", monospace; color:#9BA0AA; }
 </style>
 </head>
@@ -193,6 +197,7 @@
       <a href="#" id="remind"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>Remind me in a week</b></a>
       <a href="#" id="draft"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg><b>Email Mel</b></a>
       <a href="https://www.linkedin.com/in/mhfish" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.7 1.1-2.7 2.5-2.7s2.4.9 2.4 2.7v3.5"/></svg><b>Mel on LinkedIn</b></a>
+      <a href="#" id="share" class="wide"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8L12 3.5 16.5 8"/><path d="M8 11H6.5A2 2 0 0 0 4.5 13v5.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2H16"/></svg><div><b>Pass it to a friend</b><span id="sharenote">Know someone with an idea people called impossible? Send them this page.</span></div></a>
     </div>
     <p class="who"><a href="/">See what we're building</a> &middot; <a href="#" id="again">Start over</a></p>
   </div>
@@ -225,7 +230,7 @@
   // and a scan says which library the card came from (Mel, 12 December: "what part of a campus something was scanned at")
   var tag = (/[?&]from=campus-([a-z]+)(?:-([a-z]+))?(?:-([a-j]))?(?=[&#]|$)/i.exec(location.search) || []);
   var from = tag[1] && tag[1].toLowerCase(), at = tag[2] && tag[2].toLowerCase(), stack = tag[3] && tag[3].toLowerCase();
-  var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1 };
+  var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1, friend:1 };   // friend: a link passed on from the closing screen
   if (!from || !GATE[from]) { document.body.classList.add('shut'); return; }
   var src = 'campus-' + from + (at ? '-' + at : '') + (stack ? '-' + stack : '');
   seen('intern', src, 'scan');
@@ -250,7 +255,7 @@
     if (t.dataset.again) did('more-starters'); else if (t.classList.contains('start')) did('starter');
     else if (t.classList.contains('go')) did(t.closest('#more') ? 'add-tap' : 'send-tap');
     else if (t.classList.contains('chip')) did(t.closest('[data-q]').dataset.q);
-    else if (t.id === 'skip') did('skip'); else if (t.id === 'remind') did('remind'); else if (t.id === 'draft') did('email-mel');
+    else if (t.id === 'skip') did('skip'); else if (t.id === 'remind') did('remind'); else if (t.id === 'share') did('share'); else if (t.id === 'draft') did('email-mel');
     else if (/\.vcf$/.test(t.getAttribute('href') || '')) did('save-contact'); else if (/linkedin\.com/.test(t.href || '')) did('linkedin');
     else if (t.getAttribute('href') === '/') did('see-site'); else if (/^mailto:/.test(t.getAttribute('href') || '') && t.closest('#f')) did('email-instead');
   }, true);
@@ -354,20 +359,27 @@
   var MAILTO = 'mailto:' + MAIL;
   function mine() { try { return JSON.parse(localStorage.getItem('cvp-intro') || 'null'); } catch (e) { return null; } }
   function keep(o) { try { localStorage.setItem('cvp-intro', JSON.stringify(o)); } catch (e) {} }
-  function ics(idea) {
-    var d = new Date(Date.now() + 7 * 864e5), pad = function (n) { return ('0' + n).slice(-2); };
-    var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
-    var esc = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, function (c) { return '\\' + c; }).replace(/\r?\n/g, '\\n'); };
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Clairvista Partners//Introductions//EN', 'BEGIN:VEVENT',
-      'UID:' + Date.now() + '@clairvistapartners.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''),
-      'DTSTART;VALUE=DATE:' + day, 'SUMMARY:Follow up with Mel at Clairvista',
-      'DESCRIPTION:' + esc('You introduced yourself to Mel Fish, founder of Clairvista Partners.' + (idea ? ' Your idea: ' + idea : '') + ' Email: mfish@clairvistapartners.com. LinkedIn: linkedin.com/in/mhfish'),
-      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  }
+  // "Remind me in a week" opens the phone's own calendar (Mel, 15 December 2026: the old button downloaded a file).
+  // An iPhone, iPad or Mac shows its Add to Calendar screen for a calendar file at a real web address; an Android
+  // phone opens Google Calendar with the event filled in. Only the date is sent, never anything the student wrote.
   document.getElementById('remind').addEventListener('click', function (e) {
     e.preventDefault();
-    var m = mine() || {}, blob = new Blob([ics(m.idea)], { type: 'text/calendar' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'follow-up-with-mel.ics'; document.body.appendChild(a); a.click(); a.remove();
+    var d = new Date(Date.now() + 7 * 864e5), pad = function (n) { return ('0' + n).slice(-2); };
+    var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    if (/Android/i.test(navigator.userAgent)) {
+      location.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Follow up with Mel at Clairvista') +
+        '&dates=' + day + 'T100000/' + day + 'T101500&details=' + encodeURIComponent('You introduced yourself to Mel Fish, founder of Clairvista Partners. Email: ' + MAIL + '. LinkedIn: linkedin.com/in/mhfish');
+    } else location.href = 'https://apply.clairvistapartners.com/remind.ics?d=' + day;
+  });
+  // Pass it to a friend: the phone's own share sheet (Messages, AirDrop, WhatsApp and the rest); where there is none, the
+  // link is copied. The link carries campus-friend, so a friend's visit opens the page and counts on its own line.
+  document.getElementById('share').addEventListener('click', function (e) {
+    e.preventDefault();
+    var link = 'https://clairvistapartners.com/intern/?from=campus-friend', note = document.getElementById('sharenote');
+    var said = 'A dating app for warehouses is hiring part-time. Two minutes, no cover letter.';
+    if (navigator.share) navigator.share({ title: 'Internships at Clairvista Partners', text: said, url: link }).then(function () { did('shared'); }, function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { did('shared'); note.textContent = 'Link copied. Paste it anywhere.'; }, function () { note.textContent = link; });
+    else note.textContent = link;
   });
   document.getElementById('draft').addEventListener('click', function (e) {
     e.preventDefault();
