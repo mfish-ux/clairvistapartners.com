@@ -228,9 +228,10 @@
   // the code's tag: campus-<field>, campus-<field>-<school> for a batch printed for one campus, or campus-general-<card>
   // a handout card's code also carries its stack letter (campus-general-match-b), so each stack can go to one library
   // and a scan says which library the card came from (Mel, 12 December: "what part of a campus something was scanned at")
-  var tag = (/[?&]from=campus-([a-z]+)(?:-([a-z]+))?(?:-([a-j]))?(?=[&#]|$)/i.exec(location.search) || []);
+  // a sticker over a card's code names one business (Mel, 15 December): campus-spot-07, the number written down where it went
+  var tag = (/[?&]from=campus-([a-z]+)(?:-([a-z0-9]+))?(?:-([a-j]))?(?=[&#]|$)/i.exec(location.search) || []);
   var from = tag[1] && tag[1].toLowerCase(), at = tag[2] && tag[2].toLowerCase(), stack = tag[3] && tag[3].toLowerCase();
-  var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1, friend:1 };   // friend: a link passed on from the closing screen
+  var GATE = { general:1, engineering:1, data:1, market:1, marketing:1, arts:1, friend:1, spot:1 };   // friend: a link passed on from the closing screen; spot: a sticker
   if (!from || !GATE[from]) { document.body.classList.add('shut'); return; }
   var src = 'campus-' + from + (at ? '-' + at : '') + (stack ? '-' + stack : '');
   seen('intern', src, 'scan');
@@ -326,7 +327,9 @@
   var FILES = window.CVP_FILES || '', NL = String.fromCharCode(10);
   function notify(subject, body, replyTo) {
     if (!FILES) return;
-    try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:src }) }); } catch (e) {}
+    // v, this phone's random scan id, lets the server mark an introduction from the team's own phone as a test (Mel, 15 December)
+    var v = ''; try { v = localStorage.getItem('cvp-scan-id') || ''; } catch (e) {}
+    try { fetch(FILES + '/notify', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ subject:subject, body:body, replyTo:replyTo, from:src, v:v }) }); } catch (e) {}
   }
   function lines(a) { a = a.filter(function (l) { return l != null; }); return a.filter(function (l, i, all) { return l !== '' || (i > 0 && all[i - 1] !== ''); }).join(NL); }
   var email = '', phone = '', school = '', copyBody = '';
